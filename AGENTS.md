@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Offer rules (prices, budget threshold, guarantee numbers) live in `src/lib/arrival.ts` and are covered by `src/test/arrival.test.ts`; why: one source for copy, validation and tests.
+- Bookings go through the `reserve_arrival_booking` database function, which consumes an owner-opened `call_slots` row; why: prevents double-booking and only offers times the owner opened.
+- Owner admin access is granted by a trigger on verified email into `user_roles`; why: roles must never come from client data.
