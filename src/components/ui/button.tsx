@@ -13,10 +13,10 @@ const buttonVariants = cva(
         editorial: "bg-primary text-primary-foreground rounded-sm hover:bg-primary/90",
         choice: "border border-border bg-background text-foreground hover:bg-secondary rounded-sm",
         selected: "border border-primary bg-primary/10 text-primary rounded-sm",
-        destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
+        destructive: "bg-destructive text-destructive-foreground shadow-none hover:bg-destructive/90",
         outline:
           "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
-        secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
+        secondary: "bg-secondary text-secondary-foreground shadow-none hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },

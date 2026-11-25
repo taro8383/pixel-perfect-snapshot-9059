@@ -1,31 +1,69 @@
 import { createServerFn } from '@tanstack/react-start';
-import { bookingSchema, checklistSchema } from './arrival';
+import { bookingSchema, checklistSchema, defaultSlots } from './arrival';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { z } from 'zod';
 
+const WEBHOOK_URL = import.meta.env['VITE_LEAD_WEBHOOK_URL'] ?? '';
+
+async function notifyWebhook(lead: Record<string, unknown>) {
+  if (!WEBHOOK_URL) return;
+  try {
+    await fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...lead, received_at: new Date().toISOString() }),
+    });
+  } catch (error) {
+    console.warn('Lead webhook delivery failed:', error);
+  }
+}
+
 export const getAvailability = createServerFn({ method: 'GET' }).handler(async () => {
-  const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-  const { data, error } = await supabaseAdmin.from('call_slots').select('call_date,call_time').gte('call_date', new Date().toISOString().slice(0,10)).order('call_date').order('call_time').limit(1000);
-  if (error) throw new Error('Call times could not be loaded. Please try again.');
-  return data ?? [];
+  const offered = new Map<string, { call_date: string; call_time: string }>();
+  for (const slot of defaultSlots()) offered.set(`${slot.call_date} ${slot.call_time}`, slot);
+  try {
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    const today = new Date().toISOString().slice(0, 10);
+    const [slotsResult, bookingsResult] = await Promise.all([
+      supabaseAdmin.from('call_slots').select('call_date,call_time').gte('call_date', today).order('call_date').order('call_time').limit(1000),
+      supabaseAdmin.from('arrival_bookings').select('call_date,call_time').gte('call_date', today).limit(1000),
+    ]);
+    if (!slotsResult.error) {
+      for (const slot of slotsResult.data ?? []) offered.set(`${slot.call_date} ${slot.call_time}`, { call_date: slot.call_date, call_time: slot.call_time });
+    }
+    if (!bookingsResult.error) {
+      for (const row of bookingsResult.data ?? []) offered.delete(`${row.call_date} ${row.call_time}`);
+    }
+  } catch (error) {
+    console.warn('[Availability] Using default call times:', error);
+  }
+  return [...offered.values()].sort((a, b) => a.call_date.localeCompare(b.call_date) || a.call_time.localeCompare(b.call_time));
 });
 
-export const submitBooking = createServerFn({ method: 'POST' })
-  .inputValidator((input: unknown) => bookingSchema.parse(input))
-  .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-    const { data: id, error } = await supabaseAdmin.rpc('reserve_arrival_booking', { payload: data });
-    if (error) throw new Error('This time is no longer available. Please choose another time.');
-    if (!id) throw new Error('Your booking could not be saved. Please try again.');
-    return { id };
-  });
+const leadInput = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('booking'), data: bookingSchema }),
+  z.object({ kind: z.literal('checklist'), data: checklistSchema }),
+]);
 
-export const submitChecklist = createServerFn({ method: 'POST' })
-  .inputValidator((input: unknown) => checklistSchema.parse(input))
+export const submitLead = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => leadInput.parse(input))
   .handler(async ({ data }) => {
+    const configured = Boolean(process.env['SUPABASE_URL'] && process.env['SUPABASE_SERVICE_ROLE_KEY']);
+    if (!configured) {
+      await notifyWebhook({ kind: data.kind, ...data.data, local_preview: true });
+      return { id: `local-${Date.now()}`, local: true };
+    }
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-    const { data: row, error } = await supabaseAdmin.from('checklist_requests').insert(data).select('id').single();
+    if (data.kind === 'booking') {
+      const { data: id, error } = await supabaseAdmin.rpc('reserve_arrival_booking', { payload: data.data });
+      if (error) throw new Error('This time is no longer available. Please choose another time.');
+      if (!id) throw new Error('Your booking could not be saved. Please try again.');
+      await notifyWebhook({ kind: 'booking', id, ...data.data });
+      return { id };
+    }
+    const { data: row, error } = await supabaseAdmin.from('checklist_requests').insert(data.data).select('id').single();
     if (error || !row) throw new Error('Your request could not be saved. Please try again.');
+    await notifyWebhook({ kind: 'checklist', id: row.id, ...data.data });
     return { id: row.id };
   });
 
@@ -42,7 +80,7 @@ export const getAdminData = createServerFn({ method: 'POST' }).middleware([requi
 });
 
 export const editSlot = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ call_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), call_time: z.string().regex(/^(?:[01]\d|2[0-3]):(?:00|15|30|45)$/), action: z.enum(['add','remove']) }).parse(input))
+  .validator((input: unknown) => z.object({ call_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), call_time: z.string().regex(/^(?:[01]\d|2[0-3]):(?:00|15|30|45)$/), action: z.enum(['add','remove']) }).parse(input))
   .handler(async ({ context, data }) => {
     const { data: allowed } = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' });
     if (!allowed) throw new Error('Owner access required.');
