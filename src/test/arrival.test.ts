@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { OFFER, qualifies, nextDays, bookingSchema } from '@/lib/arrival';
 describe('Arrival offer rules', () => {
   it('prices founding beta at €599 and regular at €1,490', () => { expect(OFFER.beta).toBe(599); expect(OFFER.regular).toBe(1490); });
+  it('splits beta into €199 deposit plus €400 after viewings', () => { expect(OFFER.deposit).toBe(199); expect(OFFER.balance).toBe(400); expect(OFFER.deposit + OFFER.balance).toBe(OFFER.beta); });
+  it('prices Executive & Family at €1,290, normally €3,490', () => { expect(OFFER.executive).toBe(1290); expect(OFFER.executiveRegular).toBe(3490); });
+  it('prices the Self-Relocation Vault at €49', () => { expect(OFFER.vault).toBe(49); });
   it('limits founding beta to five clients', () => { expect(OFFER.betaClients).toBe(5); });
   it('caps arrival coordination at two per week', () => { expect(OFFER.arrivalsPerWeek).toBe(2); });
   it('routes budgets under €500 away from paid concierge', () => { expect(qualifies('Under €500/mo')).toBe(false); expect(qualifies('€500–€900/mo')).toBe(true); expect(qualifies('€900–€1,500/mo')).toBe(true); expect(qualifies('€1,500+/mo')).toBe(true); });

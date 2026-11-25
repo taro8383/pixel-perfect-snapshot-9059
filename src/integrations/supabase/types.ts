@@ -25,6 +25,7 @@ export type Database = {
           hub: string
           id: string
           name: string
+          package: string
           priority: string
           whatsapp: string
         }
@@ -38,6 +39,7 @@ export type Database = {
           hub: string
           id?: string
           name: string
+          package?: string
           priority: string
           whatsapp: string
         }
@@ -51,6 +53,7 @@ export type Database = {
           hub?: string
           id?: string
           name?: string
+          package?: string
           priority?: string
           whatsapp?: string
         }
