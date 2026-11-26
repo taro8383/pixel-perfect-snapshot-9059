@@ -61,6 +61,23 @@ const FAQS = [
   ['Which cities do you cover?', 'We cover Montenegro nationwide: Tivat · Kotor · Budva · Podgorica · Danilovgrad · Kolašin · Bar (and surrounding areas). Your plan is tailored to your arrival airport and chosen hub.'],
 ];
 
+const UPLIFT_VOICES = [
+  { quote: `I am living here as a foreigner for 7 years already. People are awesome. Country is very beautiful and safe. Just learn some local language to A2 at least and you will be absolutely fine.`, source: 'Reddit (r/montenegro)', url: 'https://www.reddit.com/r/montenegro/comments/1wx4cgl/moving_to_montenegro_as_a_couple_and_im_already/' },
+  { quote: `If you're poor the country has many issues, if you make anything near a western income then it's absolutely incredible here.`, source: 'Reddit (r/montenegro)', url: 'https://www.reddit.com/r/montenegro/comments/1msurdj/what_makes_daily_life_in_montenegro_harder_than/' },
+  { quote: `I find Montenegro the ideal place if you are looking for peace of mind and good life and work balance compared to Western countries.`, source: 'Reddit (r/montenegro)', url: 'https://www.reddit.com/r/montenegro/comments/1itf14n/were_moving_to_montenegro_probably/' },
+  { quote: `On the positive side, the country is very safe. There isn't much street crime that would make you feel insecure, as in some Western countries. If you have or plan to have children, they will be safe at school, on the streets, etc. Food is great.`, source: 'Reddit (r/montenegro)', url: 'https://www.reddit.com/r/montenegro/comments/1itf14n/were_moving_to_montenegro_probably/' },
+  { quote: `The natural beauty, low cost of living, business opportunities, meeting like minded people and living stress free.`, source: 'Tony & Lisa Edwards, British Expats', url: 'https://montenegrodigitalnomad.com/montenegro-blog/foreigners-living-montenegro-tony-lisa-edwards/' },
+  { quote: `We are a very small country, so you will enjoy the easy rides from mountains to the sea!`, source: 'Reddit (r/montenegro)', url: 'https://www.reddit.com/r/montenegro/comments/1m2p98k/considering_moving_to_montenegro/' },
+];
+
+const HERO_SLIDES = [
+  { src: '/hero-tivat.jpg', label: 'Tivat, Bay of Kotor', alt: 'Sailboats and stone waterfront in Tivat on the Bay of Kotor' },
+  { src: '/hero-budva.jpg', label: 'Budva Riviera', alt: 'Adriatic coastline and old town streets on the Budva Riviera' },
+  { src: '/hero-kotor.jpg', label: 'Kotor, Bay of Kotor', alt: 'Stone alleys and terracotta roofs in Kotor old town' },
+  { src: '/hero-podgorica.jpg', label: 'Podgorica', alt: 'Cityscape and modern streets in Podgorica' },
+  { src: '/hero-bar.jpg', label: 'Bar and the coast', alt: 'Coastal landscape near Bar in Montenegro' },
+];
+
 const TIMELINE = [
   { label: '01 · Day 1', body: 'Airport pickup, check-in to your pre-arranged hotel or bridge stay, active local SIM, and 24-hour White Card registration.' },
   { label: '02 · Days 2–4', body: '5+ pre-vetted, scam-free apartment viewings.' },
@@ -71,10 +88,16 @@ function Index() {
   const [booking, setBooking] = useState(false);
   const [checklist, setChecklist] = useState(false);
   const [city, setCity] = useState(0);
+  const [slide, setSlide] = useState(0);
   const [bookPkg, setBookPkg] = useState<typeof PACKAGES[number]>('beta');
   const reduced = useReducedMotion();
   const context = CITY_DATA[city] ?? CITY_DATA[0];
+  const activeSlide = HERO_SLIDES[slide] ?? HERO_SLIDES[0]!;
   const cta = (pkg: typeof PACKAGES[number] = 'beta') => { setBookPkg(pkg); setBooking(true); };
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSlide(current => (current + 1) % HERO_SLIDES.length), 5000);
+    return () => window.clearTimeout(timer);
+  }, [slide]);
 
   return <>
     <header className="site-header"><div className="page-width header-inner"><Wordmark/><div className="header-right"><span className="cap-status"><span className="status-dot"/>2 arrivals/week cap</span><Button variant="editorial" className="header-cta" onClick={() => cta()}>Check arrival availability <ArrowUpRight strokeWidth={1.5}/></Button></div></div></header>
@@ -90,10 +113,16 @@ function Index() {
             <button type="button" className="text-link" onClick={() => setChecklist(true)}>Download free pre-arrival checklist →</button>
           </Reveal>
           <Reveal className="hero-visual">
-            <figure className="hero-figure">
-              <img className="hero-photo" src="/montenegro-coast.jpg" alt="Sunlit stone waterfront and terracotta roofs in Perast on Montenegro’s Bay of Kotor" fetchPriority="high"/>
-              <figcaption className="photo-caption">01 / Perast, Bay of Kotor</figcaption>
-            </figure>
+            <div className="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Montenegro hubs" tabIndex={0} onKeyDown={event => { if (event.key === 'ArrowLeft') setSlide((slide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length); if (event.key === 'ArrowRight') setSlide((slide + 1) % HERO_SLIDES.length); }}>
+              <div className="hero-carousel-frame">
+                {HERO_SLIDES.map((item, i) => <img key={item.src} className={`hero-photo ${i === slide ? 'is-active' : ''}`} src={item.src} alt={item.alt} loading={i === 0 ? 'eager' : 'lazy'} aria-hidden={i !== slide} fetchPriority={i === 0 ? 'high' : undefined}/>)}
+              </div>
+              <div className="hero-carousel-bar">
+                <p className="photo-caption">{String(slide + 1).padStart(2, '0')} / {activeSlide.label}</p>
+                <div className="hero-carousel-controls"><button type="button" onClick={() => setSlide((slide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)} aria-label="Previous photo">←</button><span className="hero-carousel-count">{slide + 1} / {HERO_SLIDES.length}</span><button type="button" onClick={() => setSlide((slide + 1) % HERO_SLIDES.length)} aria-label="Next photo">→</button></div>
+              </div>
+              <div className="hero-dots" aria-label="Choose a photo">{HERO_SLIDES.map((item, i) => <button key={item.src} type="button" className={i === slide ? 'is-active' : ''} onClick={() => setSlide(i)} aria-label={`Show ${item.label}`} aria-pressed={i === slide}/>)}</div>
+            </div>
           </Reveal>
         </div>
         <div className="hero-bottom"><span className="hero-bottom-label">One local partner. All of Montenegro.</span><div className="hero-cities pr-4">{['Tivat', 'Kotor', 'Budva', 'Podgorica', 'Danilovgrad', 'Kolašin', 'Bar'].map(cityName => <span key={cityName}><MapPin size={13} strokeWidth={1.3}/>{cityName}</span>)}</div></div>
@@ -125,6 +154,12 @@ function Index() {
           </motion.div></AnimatePresence>
         </Reveal>
       </section>
+
+      <section className="uplift"><div className="page-width"><Reveal>
+        <span className="eyebrow">THE OTHER SIDE OF THE MOUNTAIN</span>
+        <h2 className="voices-title">Why Nobody Leaves Once the Noise Is Behind Them.</h2>
+        <p className="voices-subhead">Don’t let the paperwork scare you off. Why did we fight through 29 months of red tape just to stay here? Because once you get past the front door, Montenegro gives you a life that’s almost impossible to buy anywhere else in Europe: morning coffee by the sea, snowy mountains less than an hour away, streets where your kids can walk safely after dark, and a pace of life that actually lets you breathe. The country isn’t the problem. Doing it without local connections is.</p>
+      </Reveal><Reveal className="voices-grid uplift-grid">{UPLIFT_VOICES.map(voice => <figure className="voice" key={voice.quote}><blockquote>{voice.quote}</blockquote><figcaption><a href={voice.url} target="_blank" rel="noopener noreferrer">Source ↗</a><span>{voice.source}</span></figcaption></figure>)}</Reveal></div></section>
 
       <section className="value-band"><div className="page-width value-stack">
         <Reveal className="section-intro"><span className="eyebrow">Everything between landing and living</span><h2 className="section-title">Not just an arrival.<br/>A proper beginning.</h2></Reveal>
