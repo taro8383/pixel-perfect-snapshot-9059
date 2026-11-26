@@ -83,7 +83,7 @@ function Index() {
             </figure>
           </Reveal>
         </div>
-        <div className="hero-bottom"><span className="hero-bottom-label">ONE LOCAL PARTNER. ALL OF MONTENEGRO.</span><div className="hero-cities">{['Tivat', 'Kotor', 'Budva', 'Podgorica', 'Bar'].map(cityName => <span key={cityName}><MapPin size={13} strokeWidth={1.3}/>{cityName}</span>)}</div></div>
+        <div className="hero-bottom"><span className="hero-bottom-label">ONE LOCAL PARTNER. ALL OF MONTENEGRO.</span><div className="hero-cities pr-4">{['Tivat', 'Kotor', 'Budva', 'Podgorica', 'Bar'].map(cityName => <span key={cityName}><MapPin size={13} strokeWidth={1.3}/>{cityName}</span>)}</div></div>
       </section>
 
       <section className="timeline page-width" aria-label="The 14-day arrival timeline">
@@ -132,7 +132,7 @@ function Index() {
           </div>
           <div className="price-box">
             <div className="price-top"><span className="eyebrow">For families & executives</span><span className="price-badge">White-glove, 90 days</span></div>
-            <div><div className="price">€1,290 <del>€3,490</del></div><p className="price-sub">All 6 Landing Pad items, plus:</p><ul className="exec-list exec-included">{VALUES.map(([title]) => <li key={title}><Check size={14} strokeWidth={1.5}/>{title}</li>)}</ul><p className="price-sub">And for families and executives:</p><ul className="exec-list">{['School & pediatrician introductions', 'Car rental/purchase coordination', 'Full utility handover', '90 days of priority WhatsApp concierge'].map(x => <li key={x}><Check size={14} strokeWidth={1.5}/>{x}</li>)}</ul></div>
+            <div><div className="price">€1,290 <del>€3,490</del></div><p className="price-sub">Everything in Founding Beta, plus:</p><ul className="exec-list">{['School & pediatrician introductions', 'Car rental/purchase coordination', 'Full utility handover', '90 days of priority WhatsApp concierge'].map(x => <li key={x}><Check size={14} strokeWidth={1.5}/>{x}</li>)}</ul></div>
             <Button variant="editorial" className="price-cta" onClick={() => cta('executive')}>Request Executive & Family <ArrowUpRight/></Button>
           </div>
         </Reveal>
