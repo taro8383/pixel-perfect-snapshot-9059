@@ -56,7 +56,7 @@
 .site-header { position: sticky; top: 0; z-index: 30; height: 88px; background: rgba(250, 248, 244, .95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--hairline); }
 .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .wordmark { display: flex; gap: 12px; align-items: center; text-decoration: none; color: var(--ink); }
-.brand-symbol { width: 32px; height: 32px; display: grid; place-items: center; flex-shrink: 0; }
+.brand-symbol { height: 32px; width: auto; display: flex; align-items: center; flex-shrink: 0; }
 .brand-name { font-family: var(--font-sans); font-size: 14px; font-weight: 600; line-height: 1.2; letter-spacing: .02em; text-transform: uppercase; }
 .brand-name span { display: block; font-size: 7px; font-weight: 500; margin-top: 4px; letter-spacing: .22em; color: var(--meta); }
 .header-right { display: flex; align-items: center; gap: 24px; }
