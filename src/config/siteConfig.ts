@@ -1,5 +1,5 @@
 // TODO: replace with your real name
-export const FOUNDER_NAME = '[Your Name]';
+export const FOUNDER_NAME = '[Insert Your Real Name]';
 
 // TODO: replace with your real photo path/URL
 export const FOUNDER_PHOTO_URL = '';
