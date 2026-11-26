@@ -171,8 +171,9 @@
 /* Founder, FAQ, checklist band, footer */
 .founder-strip { padding-top: 96px; padding-bottom: 48px; }
 .founder-inner { display: grid; grid-template-columns: 112px 1fr; gap: 48px; align-items: center; max-width: 900px; }
-.founder-portrait { width: 112px; height: 112px; border-radius: 50%; border: 1px solid var(--hairline); object-fit: cover; background: var(--surface); }
-.founder-monogram { display: grid; place-items: center; font-family: var(--font-display); font-size: 24px; font-weight: 500; letter-spacing: .06em; color: var(--primary); }
+.founder-figure { margin: 0; }
+.founder-portrait { width: 112px; aspect-ratio: 4 / 5; height: auto; display: block; border: 1px solid var(--hairline); border-radius: 2px; object-fit: cover; background: var(--surface); }
+.founder-caption { display: block; margin-top: 9px; font-size: 9px; line-height: 1.5; color: var(--meta); }
 .founder-name { font-size: clamp(1.75rem, 2.6vw, 2.5rem); max-width: 30ch; margin: 10px 0 24px; }
 .founder-note { font-family: var(--font-sans); font-size: 17px; line-height: 1.7; color: var(--body); max-width: 60ch; margin: 0; }
 .founder-note + .founder-note { margin-top: 16px; }
@@ -180,7 +181,11 @@
 .voices { padding-block: 96px; border-top: 1px solid var(--hairline); }
 .voices-title { margin: 14px 0 16px; }
 .voices-subhead { font-size: 17px; line-height: 1.68; color: var(--body); max-width: 58ch; margin: 0 0 56px; }
-.voices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; }
+.voices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; margin-top: 24px; }
+.voices .voices-subhead { margin-bottom: 0; }
+.voice-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 32px; }
+.voice-tab { height: 36px; padding-inline: 16px; border-radius: 20px; font-size: 11px; }
+.voice-helper { font-size: 11px; line-height: 1.6; color: var(--meta); margin: 14px 0 0; }
 .voice { margin: 0; border-top: 1px solid rgba(19, 34, 38, .12); padding-top: 20px; }
 .voice blockquote { margin: 0; font-size: 17px; line-height: 1.68; color: var(--body); }
 .voice figcaption { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 11px; }
@@ -191,6 +196,10 @@
 .uplift .voices-title { max-width: 26ch; }
 .uplift .voices-subhead { max-width: 60ch; margin-bottom: 0; }
 .uplift-grid { margin-top: 40px; }
+.uplift-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+.uplift-photo { margin: 0; }
+.uplift-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--hairline); border-radius: 2px; display: block; }
+.uplift-photo figcaption { margin-top: 8px; font-size: 9px; line-height: 1.5; color: var(--meta); }
 .faq-layout { grid-template-columns: .9fr 1.3fr; gap: 80px; padding-top: 48px; padding-bottom: 96px; }
 .faq-question { font-family: var(--font-sans); font-size: 16px; font-weight: 500; line-height: 1.5; color: var(--ink); padding-block: 24px; }
 .faq-question svg { display: none; }
@@ -198,9 +207,9 @@
 .faq-question[data-state='open']::after { content: '–'; }
 .faq-answer { font-size: 17px; line-height: 1.68; color: var(--body); max-width: 58ch; padding-bottom: 24px; }
 .hvco-wrap { padding-bottom: 96px; }
-.hvco { display: flex; justify-content: space-between; align-items: center; gap: 40px; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); padding: 56px 0; }
-.hvco-title { margin: 0 0 12px; }
-.hvco-copy { font-size: 17px; line-height: 1.68; color: var(--body); max-width: 58ch; margin: 0; }
+.hvco { display: flex; justify-content: space-between; align-items: center; gap: 40px; background: var(--ink); border: 1px solid var(--ink); padding: 56px 48px; }
+.hvco-title { margin: 0 0 12px; color: var(--background); }
+.hvco-copy { font-size: 17px; line-height: 1.68; color: var(--body-dark); max-width: 58ch; margin: 0; }
 .hvco-cta { flex-shrink: 0; height: 48px; }
 .footer { border-top: 1px solid var(--hairline); }
 .footer-top { display: flex; justify-content: space-between; align-items: center; gap: 24px; border-bottom: 1px solid var(--hairline); padding: 32px 0; }
@@ -318,11 +327,12 @@
   .callouts { margin-bottom: 48px; }
   .value-grid, .pricing-grid, .faq-layout, .founder-inner { grid-template-columns: 1fr; }
   .founder-inner { gap: 32px; }
-  .founder-portrait { width: 96px; height: 96px; }
+  .founder-portrait { width: 96px; height: auto; }
+  .uplift-photos { grid-template-columns: 1fr; }
   .price-box { padding: 28px; }
   .price-badge { white-space: normal; }
   .guarantee { margin-top: 56px; }
-  .hvco { flex-direction: column; align-items: start; gap: 28px; padding: 48px 0; }
+  .hvco { flex-direction: column; align-items: start; gap: 28px; padding: 40px 24px; }
   .footer-top, .footer-bottom { flex-direction: column; align-items: start; gap: 16px; }
   .booking-drawer { padding: 26px 22px; }
   .admin-calendar { grid-template-columns: 1fr; gap: 20px; }

@@ -50,6 +50,12 @@ const VOICES = [
   { quote: `If you're a foreigner – it is mandatory and something you cannot do by yourself. Buy a Car? Get a translator. Buy a House? Hire a Translator. Sign a Contract? A translator is needed.`, source: 'Two Monkeys Travel Group', url: 'https://twomonkeystravelgroup.com/cons-living-in-montenegro/' },
 ];
 
+const VOICE_TABS = [
+  { label: 'Banking & MUP', count: 4, indices: [0, 6, 7, 8] },
+  { label: 'Rentals & Landlords', count: 3, indices: [1, 4, 5] },
+  { label: 'Tradespeople & Paperwork', count: 3, indices: [2, 3, 9] },
+];
+
 const VALUES = [
   ['Pre-arrival “Catch-22” document audit', 300], ['Day-1 airport pickup, bridge stay and SIM/eSIM', 300], ['72-hour “No-Scam” apartment sprint: 5–8 verified listings and a bilingual lease checklist', 600], ['Bank and residency fast-track: warm handoff to a vetted lawyer or accountant', 500], ['90-day “Local Price” tradespeople shield: vetted plumbers, electricians and AC techs', 250], ['Montenegro cost and survival vault', 150],
 ] as const;
@@ -75,6 +81,8 @@ const HERO_SLIDES = [
   { src: '/hero-budva.jpg', label: 'Budva Riviera', alt: 'Adriatic coastline and old town streets on the Budva Riviera' },
   { src: '/hero-kotor.jpg', label: 'Kotor, Bay of Kotor', alt: 'Stone alleys and terracotta roofs in Kotor old town' },
   { src: '/hero-podgorica.jpg', label: 'Podgorica', alt: 'Cityscape and modern streets in Podgorica' },
+  { src: '/hero-danilovgrad.jpg', label: 'Danilovgrad', alt: 'Countryside and hills around Danilovgrad' },
+  { src: '/hero-kolasin.jpg', label: 'Kolašin mountains', alt: 'Mountain forests and peaks around Kolašin' },
   { src: '/hero-bar.jpg', label: 'Bar and the coast', alt: 'Coastal landscape near Bar in Montenegro' },
 ];
 
@@ -89,6 +97,7 @@ function Index() {
   const [checklist, setChecklist] = useState(false);
   const [city, setCity] = useState(0);
   const [slide, setSlide] = useState(0);
+  const [voiceTab, setVoiceTab] = useState(0);
   const [bookPkg, setBookPkg] = useState<typeof PACKAGES[number]>('beta');
   const reduced = useReducedMotion();
   const context = CITY_DATA[city] ?? CITY_DATA[0];
@@ -135,7 +144,7 @@ function Index() {
 
       <section className="dark-band"><div className="page-width">
         <Reveal className="narrative-column">
-          <span className="eyebrow">The first week shouldn’t cost you a month</span>
+          <span className="eyebrow">The first week shouldn’t cost you half a year</span>
           <h2 className="section-title">Why most newcomers<br/>lose several months</h2>
           <p className="narrative">Picture landing at Tivat or Podgorica at 9:30 PM with two suitcases and a dead phone. Your host hasn’t replied on WhatsApp in four hours. Tomorrow morning, the 24-hour ‘White Card’ registration clock starts ticking. Miss it and face a €60–€600 border fine. Meanwhile, banks ask for residency before opening an account, and coastal landlords slip in June 1st summer-eviction clauses.</p>
         </Reveal>
@@ -155,11 +164,41 @@ function Index() {
         </Reveal>
       </section>
 
+      <section className="founder-strip page-width"><Reveal className="founder-inner">
+        <figure className="founder-figure">
+          <img className="founder-portrait" src={FOUNDER_PHOTO_URL || '/hero-bar.jpg'} alt={FOUNDER_PHOTO_URL ? 'Montenegro Landing Pad founder' : 'Montenegrin countryside near the founder’s farm'}/>
+          <figcaption className="founder-caption">Demeterrace · Montenegro</figcaption>
+        </figure>
+        <div>
+          <span className="eyebrow">Who's behind this</span>
+          <h2 className="founder-name">We paid €10,000+ and lost 29 months learning Montenegro the hard way, so you don’t have to.</h2>
+          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">When we moved to Montenegro in December 2022, we tried to figure it out ourselves. Big mistake. It took us until May 2025, living in three different cities along the way, just to reach the life we came here for.</p>
+          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">Before we finally got settled with three cars, three dogs, and our own <a href="https://tinyurl.com/demeterrace" target="_blank" rel="noreferrer">organic permaculture farm</a>, we went through 4 immigration experts, 7 accountants, 2 lawyers, and 8 property agents. Even after all of that, we were still ignored by local repair people, MUP, banks, customs, and police. We opened a company, transitioned to property-based residency, and hit every wall in the country.</p>
+          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">Here is the truth nobody tells you before you land: Montenegro runs like a small village. Without real relationships with the people who actually pull the levers, nothing moves, no matter how polite your emails are.</p>
+          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">We wasted well over €10,000 on wrong turns and dead-end professionals, never mind 29 months of frustration. If someone had handed us a vetted shortcut like Montenegro Landing Pad in December 2022, we would have gladly paid €10,000 for it on day one. Now, we’re giving you the exact relationships and playbook we built.</p>
+        </div>
+      </Reveal></section>
+
+      <section className="voices page-width"><Reveal>
+        <span className="eyebrow">REAL EXPAT VOICES · PUBLIC FORUMS &amp; BLOGS</span>
+        <h2 className="voices-title">It Wasn’t Just Us.</h2>
+        <p className="voices-subhead">Before you book a flight, read what newcomers actually run into when they try to navigate Montenegro alone.</p>
+      </Reveal>
+        <div className="voice-tabs" role="tablist" aria-label="Expat report categories">{VOICE_TABS.map((tab, i) => <Button key={tab.label} type="button" role="tab" aria-selected={voiceTab === i} variant={voiceTab === i ? 'selected' : 'choice'} className="voice-tab" onClick={() => setVoiceTab(i)}>{tab.label} ({tab.count})</Button>)}</div>
+        <p className="voice-helper">Showing real expat reports · Click tabs to explore</p>
+        <AnimatePresence mode="wait"><motion.div key={voiceTab} className="voices-grid" role="tabpanel" initial={{ opacity: reduced ? 1 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .3 }}>{VOICE_TABS[voiceTab]?.indices.map(index => { const voice = VOICES[index]!; return <figure className="voice" key={voice.quote}><blockquote>{voice.quote}</blockquote><figcaption><a href={voice.url} target="_blank" rel="noopener noreferrer">Source ↗</a><span>{voice.source}</span></figcaption></figure>; })}</motion.div></AnimatePresence>
+      </section>
+
       <section className="uplift"><div className="page-width"><Reveal>
         <span className="eyebrow">THE OTHER SIDE OF THE MOUNTAIN</span>
         <h2 className="voices-title">Why Nobody Leaves Once the Noise Is Behind Them.</h2>
         <p className="voices-subhead">Don’t let the paperwork scare you off. Why did we fight through 29 months of red tape just to stay here? Because once you get past the front door, Montenegro gives you a life that’s almost impossible to buy anywhere else in Europe: morning coffee by the sea, snowy mountains less than an hour away, streets where your kids can walk safely after dark, and a pace of life that actually lets you breathe. The country isn’t the problem. Doing it without local connections is.</p>
-      </Reveal><Reveal className="voices-grid uplift-grid">{UPLIFT_VOICES.map(voice => <figure className="voice" key={voice.quote}><blockquote>{voice.quote}</blockquote><figcaption><a href={voice.url} target="_blank" rel="noopener noreferrer">Source ↗</a><span>{voice.source}</span></figcaption></figure>)}</Reveal></div></section>
+      </Reveal>
+        <Reveal className="uplift-photos">
+          <figure className="uplift-photo"><img src="/hero-tivat.jpg" alt="Sailboats on the Bay of Kotor"/><figcaption>Bay of Kotor</figcaption></figure>
+          <figure className="uplift-photo"><img src="/hero-kolasin.jpg" alt="Mountain forests around Kolašin"/><figcaption>Kolašin · mountain air</figcaption></figure>
+        </Reveal>
+        <Reveal className="voices-grid uplift-grid">{UPLIFT_VOICES.map(voice => <figure className="voice" key={voice.quote}><blockquote>{voice.quote}</blockquote><figcaption><a href={voice.url} target="_blank" rel="noopener noreferrer">Source ↗</a><span>{voice.source}</span></figcaption></figure>)}</Reveal></div></section>
 
       <section className="value-band"><div className="page-width value-stack">
         <Reveal className="section-intro"><span className="eyebrow">Everything between landing and living</span><h2 className="section-title">Not just an arrival.<br/>A proper beginning.</h2></Reveal>
@@ -189,27 +228,9 @@ function Index() {
           </div>
         </Reveal>
         <Reveal className="guarantee"><ShieldCheck size={20} strokeWidth={1.5}/><h3>The 72-hour viewing and zero-error guarantee</h3><p>If we don’t get you inside 5+ verified apartments within 72 hours of kickoff, or if you miss a step due to an incomplete checklist, we refund 100% of your fee and cover up to €300 in extra bridge accommodation.</p></Reveal>
-        <p className="ps-note max-w-2xl mx-auto text-center text-[15px] text-[#2E3D42] mt-6">P.S. Our 2-arrivals-per-week cap is real: we personally vet every landlord and lease shortlist before you ever step inside. Once the remaining Nov/Dec beta spots are claimed, the rate moves to €990.</p>
+        <p className="ps-note max-w-2xl mx-auto text-center text-[15px] text-[#2E3D42] mt-6">P.S. Our 2-arrivals-per-week cap is real: we personally vet every landlord and lease shortlist before you ever step inside. Once the remaining Nov/Dec beta spots are claimed, the rate moves to €1,490.</p>
         <p className="legal">We are a practical settling-in coordinator, not a law firm or real-estate agency. Direct rent, hotel, and licensed lawyer fees are paid directly to providers.</p>
       </div></section>
-
-      <section className="founder-strip page-width"><Reveal className="founder-inner">
-        {FOUNDER_PHOTO_URL ? <img className="founder-portrait" src={FOUNDER_PHOTO_URL} alt="Montenegro Landing Pad founder"/> : <div className="founder-portrait founder-monogram" aria-label="Founder portrait placeholder">MLP</div>}
-        <div>
-          <span className="eyebrow">Who's behind this</span>
-          <h2 className="founder-name">We paid €10,000+ and lost 29 months learning Montenegro the hard way, so you don’t have to.</h2>
-          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">When we moved to Montenegro in December 2022, we tried to figure it out ourselves. Big mistake. It took us until May 2025, living in three different cities along the way, just to reach the life we came here for.</p>
-          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">Before we finally got settled with three cars, three dogs, and our own <a href="https://tinyurl.com/demeterrace" target="_blank" rel="noreferrer">organic permaculture farm</a>, we went through 4 immigration experts, 7 accountants, 2 lawyers, and 8 property agents. Even after all of that, we were still ignored by local repair people, MUP, banks, customs, and police. We opened a company, transitioned to property-based residency, and hit every wall in the country.</p>
-          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">Here is the truth nobody tells you before you land: Montenegro runs like a small village. Without real relationships with the people who actually pull the levers, nothing moves, no matter how polite your emails are.</p>
-          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">We wasted well over €10,000 on wrong turns and dead-end professionals, never mind 29 months of frustration. If someone had handed us a vetted shortcut like Montenegro Landing Pad in December 2022, we would have gladly paid €10,000 for it on day one. Now, we’re giving you the exact relationships and playbook we built.</p>
-        </div>
-      </Reveal></section>
-
-      <section className="voices page-width"><Reveal>
-        <span className="eyebrow">REAL EXPAT VOICES · PUBLIC FORUMS &amp; BLOGS</span>
-        <h2 className="voices-title">It Wasn’t Just Us.</h2>
-        <p className="voices-subhead">Before you book a flight, read what newcomers actually run into when they try to navigate Montenegro alone.</p>
-      </Reveal><Reveal className="voices-grid">{VOICES.map(voice => <figure className="voice" key={voice.quote}><blockquote>{voice.quote}</blockquote><figcaption><a href={voice.url} target="_blank" rel="noopener noreferrer">Source ↗</a><span>{voice.source}</span></figcaption></figure>)}</Reveal></section>
 
       <section className="section page-width faq-layout"><Reveal>
         <span className="eyebrow">A few things, clearly answered</span><h2 className="section-title">Before you<br/>make the move.</h2><p className="section-note">A clear plan starts with clear expectations.</p>
