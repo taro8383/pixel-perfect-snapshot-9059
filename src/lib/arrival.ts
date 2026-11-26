@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const OFFER = { beta: 599, regular: 1490, deposit: 199, balance: 400, executive: 1290, executiveRegular: 3490, vault: 49, spotsLeft: 3, betaClients: 5, arrivalsPerWeek: 2, minimumBudget: 500, viewingMinimum: 5, viewingHours: 72, accommodationCover: 300 };
-export const HUBS = ['Tivat & Kotor Bay', 'Budva Riviera', 'Podgorica', 'Bar & Coast'] as const;
+export const HUBS = ['Tivat & Kotor Bay', 'Budva Riviera', 'Podgorica', 'Bar & Coast', 'Kolašin & Danilovgrad'] as const;
 export const BUDGETS = ['Under €500/mo', '€500–€900/mo', '€900–€1,500/mo', '€1,500+/mo'] as const;
 export const PRIORITIES = ['Finding a 12-month lease', 'Bank & residency sequence', 'Full arrival setup'] as const;
 export const PACKAGES = ['beta', 'executive'] as const;
