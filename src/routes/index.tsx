@@ -1,20 +1,21 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Check, Home, MapPin, Mountain, Plane, ShieldCheck, Wifi } from 'lucide-react';
+import { ArrowUpRight, Check, Home, MapPin, Plane, ShieldCheck, Wifi } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { BookingDrawer, ChecklistModal } from '@/components/booking-drawer';
 import { HUBS, OFFER, type PACKAGES } from '@/lib/arrival';
 import { waLink } from '@/components/booking-drawer';
 import { FOUNDER_PHOTO_URL } from '@/config/siteConfig';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [{ title: 'Montenegro Landing Pad | Your arrival, thoughtfully handled' }, { name: 'description', content: 'Nationwide arrival concierge in Montenegro. Verified apartment viewings, airport pickup, SIM setup and lawyer and bank handoffs in 14 days. Founding beta €599.' }, { property: 'og:title', content: 'Montenegro Landing Pad | Your next chapter starts here' }, { property: 'og:description', content: 'Land with a verified home, an active SIM and a clear settling-in plan. Serving Tivat, Kotor, Budva, Podgorica, Danilovgrad, Kolašin and Bar.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }), component: Index,
 });
 
 export function Wordmark() {
-  return <Link to="/" className="wordmark"><span className="brand-symbol"><Mountain size={22} strokeWidth={1.1}/></span><span className="brand-name">MONTENEGRO<span>LANDING PAD</span></span></Link>;
+  return <Link to="/" className="wordmark"><span className="brand-symbol"><BrandLogo size={32}/></span><span className="brand-name">MONTENEGRO<span>LANDING PAD</span></span></Link>;
 }
 
 function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
