@@ -165,6 +165,16 @@
 .founder-note { font-family: var(--font-sans); font-size: 17px; line-height: 1.7; color: var(--body); max-width: 60ch; margin: 0; }
 .founder-note + .founder-note { margin-top: 16px; }
 .founder-note a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.voices { padding-block: 96px; border-top: 1px solid var(--hairline); }
+.voices-title { margin: 14px 0 16px; }
+.voices-subhead { font-size: 17px; line-height: 1.68; color: var(--body); max-width: 58ch; margin: 0 0 56px; }
+.voices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; }
+.voice { margin: 0; border-top: 1px solid rgba(19, 34, 38, .12); padding-top: 20px; }
+.voice blockquote { margin: 0; font-size: 17px; line-height: 1.68; color: var(--body); }
+.voice figcaption { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 11px; }
+.voice figcaption a { color: var(--primary); text-decoration: none; }
+.voice figcaption a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.voice figcaption span { color: var(--meta); }
 .faq-layout { grid-template-columns: .9fr 1.3fr; gap: 80px; padding-top: 48px; padding-bottom: 96px; }
 .faq-question { font-family: var(--font-sans); font-size: 16px; font-weight: 500; line-height: 1.5; color: var(--ink); padding-block: 24px; }
 .faq-question svg { display: none; }
@@ -243,6 +253,7 @@
   .section, .value-band { padding-block: 128px; }
   .pricing-band { padding-block: 128px; }
   .founder-strip { padding-top: 128px; padding-bottom: 64px; }
+  .voices { padding-block: 128px; }
   .faq-layout { padding-top: 64px; padding-bottom: 128px; }
   .price-box { padding: 40px; }
 }
@@ -275,6 +286,9 @@
   .timeline { grid-template-columns: 1fr; gap: 32px; }
   .dark-band, .section, .value-band, .pricing-band, .founder-strip { padding-block: 72px; }
   .founder-strip { padding-top: 72px; padding-bottom: 40px; }
+  .voices { padding-block: 72px; }
+  .voices-grid { grid-template-columns: 1fr; }
+  .voices-subhead { margin-bottom: 40px; }
   .faq-layout { padding-top: 40px; padding-bottom: 72px; }
   .fascinations { grid-template-columns: 1fr; gap: 32px; margin-top: 48px; }
   .section-head { flex-direction: column; align-items: start; gap: 12px; }

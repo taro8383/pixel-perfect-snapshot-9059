@@ -37,6 +37,19 @@ const FASCINATIONS = [
   'How to get an honest plumber or AC tech in 4 hours at local prices, without speaking Montenegrin.',
 ];
 
+const VOICES = [
+  { quote: `Opening an account requires residency but residency cannot be gotten without a bank account - go figure, staff just shrug and move you along.`, source: 'Reddit (r/montenegro)', url: 'https://www.reddit.com/r/montenegro/comments/1itf14n/were_moving_to_montenegro_probably/' },
+  { quote: `You might as well get kicked off on short notice for summer months because your landlord decides to rent to tourists, or they'll offer you to pay the tourist rate, no matter what your contract says.`, source: 'Reddit (r/montenegro)', url: 'https://www.reddit.com/r/montenegro/comments/1itf14n/were_moving_to_montenegro_probably/' },
+  { quote: `Things don't work here. And when they don't work, it's hard to know who to call. "Ask a friend" is pretty much the system for everything. Nobody manages or updates google, so you have to find things on your own - electricians, lawyers, plumbers, administration.`, source: 'Reddit (r/montenegro)', url: 'https://www.reddit.com/r/montenegro/comments/1m2p98k/considering_moving_to_montenegro/' },
+  { quote: `Nobody will give you a quote/ quote the wrong products/ deliver the wrong products/ ghost you after saying yes / turn up and demand more money etc.`, source: 'Reddit (r/montenegro)', url: 'https://www.reddit.com/r/montenegro/comments/1itf14n/were_moving_to_montenegro_probably/' },
+  { quote: `Montenegro is a country where who you know matters more than what you know or what the law says... So, if you don't have any connections when you move to the country, then I recommend paying for them.`, source: 'Kate in Montenegro', url: 'https://kateinmontenegro.com/moving-to-montenegro/' },
+  { quote: `Bureaucracy is stuck in the 1980s and a lot of things are still done on paper (you should see the eight feet high stacks of paper in the courts and notary offices).`, source: 'Kate in Montenegro', url: 'https://kateinmontenegro.com/moving-to-montenegro/' },
+  { quote: `You wait 3 hours just to submit a form, then another 10 working days for it to be processed, and then another 3 hours in line to collect it.`, source: 'Reddit (r/montenegro)', url: 'https://www.reddit.com/r/montenegro/comments/1msurdj/what_makes_daily_life_in_montenegro_harder_than/' },
+  { quote: `There's no "hard" list of documents you have to provide. Basically, every MUP (the place where you apply, decides for themselves).`, source: 'Reddit (r/montenegro)', url: 'https://www.reddit.com/r/montenegro/comments/1ejzimj/i_need_advice_regarding_digital_nomad_visa_in/' },
+  { quote: `Even at the MUP, the officer dealing with foreigners most likely won't speak English.`, source: 'Reddit (r/montenegro)', url: 'https://www.reddit.com/r/montenegro/comments/1soygpc/where_would_you_recommend_a_foreigner_to_live_in/' },
+  { quote: `If you're a foreigner – it is mandatory and something you cannot do by yourself. Buy a Car? Get a translator. Buy a House? Hire a Translator. Sign a Contract? A translator is needed.`, source: 'Two Monkeys Travel Group', url: 'https://twomonkeystravelgroup.com/cons-living-in-montenegro/' },
+];
+
 const VALUES = [
   ['Pre-arrival “Catch-22” document audit', 300], ['Day-1 airport pickup, bridge stay and SIM/eSIM', 300], ['72-hour “No-Scam” apartment sprint: 5–8 verified listings and a bilingual lease checklist', 600], ['Bank and residency fast-track: warm handoff to a vetted lawyer or accountant', 500], ['90-day “Local Price” tradespeople shield: vetted plumbers, electricians and AC techs', 250], ['Montenegro cost and survival vault', 150],
 ] as const;
@@ -156,6 +169,12 @@ function Index() {
           <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">We wasted well over €10,000 on wrong turns and dead-end professionals, never mind 29 months of frustration. If someone had handed us a vetted shortcut like Montenegro Landing Pad in December 2022, we would have gladly paid €10,000 for it on day one. Now, we’re giving you the exact relationships and playbook we built.</p>
         </div>
       </Reveal></section>
+
+      <section className="voices page-width"><Reveal>
+        <span className="eyebrow">REAL EXPAT VOICES · PUBLIC FORUMS &amp; BLOGS</span>
+        <h2 className="voices-title">It Wasn’t Just Us.</h2>
+        <p className="voices-subhead">Before you book a flight, read what newcomers actually run into when they try to navigate Montenegro alone.</p>
+      </Reveal><Reveal className="voices-grid">{VOICES.map(voice => <figure className="voice" key={voice.quote}><blockquote>{voice.quote}</blockquote><figcaption><a href={voice.url} target="_blank" rel="noopener noreferrer">Source ↗</a><span>{voice.source}</span></figcaption></figure>)}</Reveal></section>
 
       <section className="section page-width faq-layout"><Reveal>
         <span className="eyebrow">A few things, clearly answered</span><h2 className="section-title">Before you<br/>make the move.</h2><p className="section-note">A clear plan starts with clear expectations.</p>
