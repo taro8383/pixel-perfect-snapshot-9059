@@ -77,6 +77,15 @@ const UPLIFT_VOICES = [
   { quote: `We are a very small country, so you will enjoy the easy rides from mountains to the sea!`, source: 'Reddit (r/montenegro)', url: 'https://www.reddit.com/r/montenegro/comments/1m2p98k/considering_moving_to_montenegro/' },
 ];
 
+const NAV_SECTIONS = [
+  { id: 'arrival', label: 'How it works' },
+  { id: 'reality', label: 'The reality' },
+  { id: 'hubs', label: 'Hub map' },
+  { id: 'founder', label: 'Our story' },
+  { id: 'voices', label: 'Real voices' },
+  { id: 'pricing', label: 'Pricing' },
+];
+
 const HERO_SLIDES = [
   { src: '/hero-tivat.jpg', label: 'Tivat, Bay of Kotor', alt: 'Sailboats and stone waterfront in Tivat on the Bay of Kotor' },
   { src: '/hero-budva.jpg', label: 'Budva Riviera', alt: 'Adriatic coastline and old town streets on the Budva Riviera' },
@@ -99,6 +108,8 @@ function Index() {
   const [city, setCity] = useState(0);
   const [slide, setSlide] = useState(0);
   const [voiceTab, setVoiceTab] = useState(0);
+  const [activeSection, setActiveSection] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
   const [bookPkg, setBookPkg] = useState<typeof PACKAGES[number]>('beta');
   const reduced = useReducedMotion();
   const context = CITY_DATA[city] ?? CITY_DATA[0];
@@ -109,14 +120,46 @@ function Index() {
     return () => window.clearTimeout(timer);
   }, [slide]);
 
+  useEffect(() => {
+    const targets = [...document.querySelectorAll<HTMLElement>('[data-nav-section]')];
+    const update = () => {
+      const marker = 140;
+      let current = '';
+      for (const element of targets) {
+        const rect = element.getBoundingClientRect();
+        if (rect.top <= marker && rect.bottom > marker) { current = element.dataset['navSection'] ?? ''; break; }
+      }
+      setActiveSection(current);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false); };
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [menuOpen]);
+
   return <>
-    <header className="site-header"><div className="page-width header-inner"><Wordmark/><div className="header-right"><span className="cap-status"><span className="status-dot"/>2 arrivals/week cap</span><Button variant="editorial" className="header-cta" onClick={() => cta()}>Check arrival availability <ArrowUpRight strokeWidth={1.5}/></Button></div></div></header>
+    <header className="site-header"><div className="page-width header-inner">
+      <Wordmark/>
+      <nav className="section-nav" aria-label="Page sections">{NAV_SECTIONS.map(section => <a key={section.id} href={`#${section.id}`} className={`section-nav-link ${activeSection === section.id ? 'is-active' : ''}`} aria-current={activeSection === section.id ? 'true' : undefined}>{section.label}</a>)}</nav>
+      <div className="header-right"><Button variant="editorial" className="header-cta" onClick={() => cta()}>Check arrival availability <ArrowUpRight strokeWidth={1.5}/></Button><span className="cap-status"><span className="status-dot"/>2 arrivals/week cap</span></div>
+      <div className="mobile-nav">
+        <button type="button" className="mobile-nav-trigger" aria-expanded={menuOpen} aria-controls="mobile-section-nav" onClick={() => setMenuOpen(!menuOpen)}>Sections <span>{menuOpen ? '−' : '+'}</span></button>
+        {menuOpen && <nav id="mobile-section-nav" className="mobile-nav-panel" aria-label="Page sections"><button type="button" className="mobile-nav-cta" onClick={() => { setMenuOpen(false); cta(); }}>Check arrival availability ↗</button>{NAV_SECTIONS.map(section => <a key={section.id} href={`#${section.id}`} className={activeSection === section.id ? 'is-active' : ''} aria-current={activeSection === section.id ? 'true' : undefined} onClick={() => setMenuOpen(false)}>{section.label}</a>)}</nav>}
+      </div>
+    </div></header>
 
     <main>
       <section className="hero page-width">
         <div className="hero-layout">
           <Reveal className="hero-copy">
-            <h1>Land in Montenegro<br/>with a verified home,<br/>active SIM and bank<br/>pipeline <em>in 14 days.</em></h1>
+            <h1>Land in Montenegro<br className="desktop-break"/>{' '}with a verified home,<br className="desktop-break"/>{' '}active SIM and bank<br className="desktop-break"/>{' '}pipeline <em>in 14 days.</em></h1>
             <p className="hero-lede">Skip the WhatsApp ghosting, summer-eviction lease traps, and MUP confusion. We handle your airport pickup, 5+ verified apartment viewings in 72 hours, and warm handoffs to vetted Montenegrin lawyers and trusted local tradespeople.</p>
             <Button variant="editorial" className="hero-cta" onClick={() => cta()}>Claim your Founding Beta spot, €599 ↗</Button>
             <p className="hero-fineprint">Normally €1,490 · 3 of 5 beta spots left for Nov/Dec</p>
@@ -138,12 +181,12 @@ function Index() {
         <div className="hero-bottom"><span className="hero-bottom-label">One local partner. All of Montenegro.</span><div className="hero-cities pr-4">{['Tivat', 'Kotor', 'Budva', 'Podgorica', 'Danilovgrad', 'Kolašin', 'Bar'].map(cityName => <span key={cityName}><MapPin size={13} strokeWidth={1.3}/>{cityName}</span>)}</div></div>
       </section>
 
-      <section className="timeline-section page-width" aria-label="The 14-day arrival timeline">
+      <section className="timeline-section page-width" id="arrival" data-nav-section="arrival" aria-label="The 14-day arrival timeline">
         <Reveal><h2 className="timeline-title">14-day transformation snapshot</h2></Reveal>
         <div className="timeline">{TIMELINE.map(step => <div className="timeline-item" key={step.label}><span className="timeline-label">{step.label}</span><p>{step.body}</p></div>)}</div>
       </section>
 
-      <section className="dark-band"><div className="page-width">
+      <section className="dark-band" id="reality" data-nav-section="reality"><div className="page-width">
         <Reveal className="narrative-column">
           <span className="eyebrow">The first week shouldn’t cost you half a year</span>
           <h2 className="section-title">Why most newcomers<br/>lose several months</h2>
@@ -152,7 +195,7 @@ function Index() {
         <Reveal className="fascinations">{FASCINATIONS.map((text, i) => <div key={text} className="fascination"><span className="fascination-number">0{i + 1}</span><p>{text}</p></div>)}</Reveal>
       </div></section>
 
-      <section className="section page-width hubs">
+      <section className="section page-width hubs" id="hubs" data-nav-section="hubs">
         <Reveal>
           <div className="section-head"><div><span className="eyebrow">Different places. The same peace of mind.</span><h2 className="section-title">One concierge. Every major hub.</h2></div><p className="section-note">The coast, the capital, or somewhere quieter.<br/>We meet you where your life is going.</p></div>
           <div className="city-tabs" role="tablist" aria-label="Montenegro city">{HUBS.map((hub, i) => <Button key={hub} variant={i === city ? 'selected' : 'choice'} className="city-tab" role="tab" aria-selected={i === city} onClick={() => setCity(i)}>{hub}</Button>)}</div>
@@ -165,22 +208,22 @@ function Index() {
         </Reveal>
       </section>
 
-      <section className="founder-strip page-width"><Reveal className="founder-inner">
+      <section className="founder-strip page-width" id="founder" data-nav-section="founder"><Reveal className="founder-inner">
         <figure className="founder-figure">
-          <img className="founder-portrait" src={FOUNDER_PHOTO_URL || '/hero-bar.jpg'} alt={FOUNDER_PHOTO_URL ? 'Montenegro Landing Pad founder' : 'Montenegrin countryside near the founder’s farm'}/>
-          <figcaption className="founder-caption">Demeterrace · Montenegro</figcaption>
+          <img className="founder-portrait" src={FOUNDER_PHOTO_URL || '/profile.jpg'} alt="Montenegro Landing Pad founder"/>
+          <figcaption className="founder-caption">Montenegro Landing Pad - Founder</figcaption>
         </figure>
         <div>
           <span className="eyebrow">Who's behind this</span>
           <h2 className="founder-name">We paid €10,000+ and lost 29 months learning Montenegro the hard way, so you don’t have to.</h2>
-          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">When we moved to Montenegro in December 2022, we tried to figure it out ourselves. Big mistake. It took us until May 2025, living in three different cities along the way, just to reach the life we came here for.</p>
+          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">When we moved to Montenegro in December 2023, we tried to figure it out ourselves. Big mistake. It took us until May 2026, living in three different cities along the way, just to reach the life we came here for.</p>
           <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">Before we finally got settled with three cars, three dogs, and our own <a href="https://tinyurl.com/demeterrace" target="_blank" rel="noreferrer">organic permaculture farm</a>, we went through 4 immigration experts, 7 accountants, 2 lawyers, and 8 property agents. Even after all of that, we were still ignored by local repair people, MUP, banks, customs, and police. We opened a company, transitioned to property-based residency, and hit every wall in the country.</p>
           <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">Here is the truth nobody tells you before you land: Montenegro runs like a small village. Without real relationships with the people who actually pull the levers, nothing moves, no matter how polite your emails are.</p>
-          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">We wasted well over €10,000 on wrong turns and dead-end professionals, never mind 29 months of frustration. If someone had handed us a vetted shortcut like Montenegro Landing Pad in December 2022, we would have gladly paid €10,000 for it on day one. Now, we’re giving you the exact relationships and playbook we built.</p>
+          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">We wasted well over €10,000 on wrong turns and dead-end professionals, never mind 29 months of frustration. If someone had handed us a vetted shortcut like Montenegro Landing Pad in December 2023, we would have gladly paid €10,000 for it on day one. Now, we’re giving you the exact relationships and playbook we built.</p>
         </div>
       </Reveal></section>
 
-      <section className="voices page-width"><Reveal>
+      <section className="voices page-width" id="voices" data-nav-section="voices"><Reveal>
         <span className="eyebrow">REAL EXPAT VOICES · PUBLIC FORUMS &amp; BLOGS</span>
         <h2 className="voices-title">It Wasn’t Just Us.</h2>
         <p className="voices-subhead">Before you book a flight, read what newcomers actually run into when they try to navigate Montenegro alone.</p>
@@ -190,18 +233,19 @@ function Index() {
         <AnimatePresence mode="wait"><motion.div key={voiceTab} className="voices-grid" role="tabpanel" initial={{ opacity: reduced ? 1 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .3 }}>{VOICE_TABS[voiceTab]?.indices.map(index => { const voice = VOICES[index]!; return <figure className="voice" key={voice.quote}><blockquote>{voice.quote}</blockquote><figcaption><a href={voice.url} target="_blank" rel="noopener noreferrer">Source ↗</a><span>{voice.source}</span></figcaption></figure>; })}</motion.div></AnimatePresence>
       </section>
 
-      <section className="uplift"><div className="page-width"><Reveal>
+      <section className="uplift" id="life"><div className="page-width"><Reveal>
         <span className="eyebrow">THE OTHER SIDE OF THE MOUNTAIN</span>
         <h2 className="voices-title">Why Nobody Leaves Once the Noise Is Behind Them.</h2>
         <p className="voices-subhead">Don’t let the paperwork scare you off. Why did we fight through 29 months of red tape just to stay here? Because once you get past the front door, Montenegro gives you a life that’s almost impossible to buy anywhere else in Europe: morning coffee by the sea, snowy mountains less than an hour away, streets where your kids can walk safely after dark, and a pace of life that actually lets you breathe. The country isn’t the problem. Doing it without local connections is.</p>
       </Reveal>
         <Reveal className="uplift-photos">
-          <figure className="uplift-photo"><img src="/hero-tivat.jpg" alt="Sailboats on the Bay of Kotor"/><figcaption>Bay of Kotor</figcaption></figure>
-          <figure className="uplift-photo"><img src="/hero-kolasin.jpg" alt="Mountain forests around Kolašin"/><figcaption>Kolašin · mountain air</figcaption></figure>
+          <figure className="uplift-photo"><img src="/A1%20-%20Kotor%20Bay.jpg" alt="Kotor Bay on the Montenegrin coast"/><figcaption>Kotor Bay</figcaption></figure>
+          <figure className="uplift-photo"><img src="/A2%20-%20Sveti%20Stefan%20on%20the%20Adriatic%20Coast.jpg" alt="Sveti Stefan on the Adriatic coast"/><figcaption>Sveti Stefan, Adriatic coast</figcaption></figure>
         </Reveal>
-        <Reveal className="voices-grid uplift-grid">{UPLIFT_VOICES.map(voice => <figure className="voice" key={voice.quote}><blockquote>{voice.quote}</blockquote><figcaption><a href={voice.url} target="_blank" rel="noopener noreferrer">Source ↗</a><span>{voice.source}</span></figcaption></figure>)}</Reveal></div></section>
+        <Reveal className="voices-grid uplift-grid">{UPLIFT_VOICES.map(voice => <figure className="voice" key={voice.quote}><blockquote>{voice.quote}</blockquote><figcaption><a href={voice.url} target="_blank" rel="noopener noreferrer">Source ↗</a><span>{voice.source}</span></figcaption></figure>)}</Reveal>
+        <Reveal className="uplift-closing"><figure className="uplift-photo"><img src="/A3%20-%20Black%20Lake,%20Durmitor%20National%20Park.jpg" alt="Black Lake in Durmitor National Park"/><figcaption>Black Lake, Durmitor National Park</figcaption></figure></Reveal></div></section>
 
-      <section className="value-band"><div className="page-width value-stack">
+      <section className="value-band" id="value" data-nav-section="pricing"><div className="page-width value-stack">
         <Reveal className="section-intro"><span className="eyebrow">Everything between landing and living</span><h2 className="section-title">Not just an arrival.<br/>A proper beginning.</h2></Reveal>
         <Reveal className="callouts">
           <div className="callout"><p><strong>100% conflict-free advisor:</strong> We never take secret landlord or contractor kickbacks. If an apartment has a bad contract or hidden flaw, we tell you to walk away.</p></div>
@@ -213,7 +257,7 @@ function Index() {
         </Reveal>
       </div></section>
 
-      <section className="pricing-band"><div className="page-width pricing-wrap">
+      <section className="pricing-band" id="pricing" data-nav-section="pricing"><div className="page-width pricing-wrap">
         <Reveal className="who-not-note"><p className="max-w-[58ch] mx-auto text-center text-[#2E3D42]">Who this is not for: €350/month budget backpackers or anyone looking for legal shortcuts around MUP. Built strictly for remote professionals, founders, and families who refuse to waste several months in Montenegro.</p></Reveal>
         <Reveal className="pricing-grid">
           <div className="price-box flex flex-col justify-between">
@@ -233,11 +277,11 @@ function Index() {
         <p className="legal">We are a practical settling-in coordinator, not a law firm or real-estate agency. Direct rent, hotel, and licensed lawyer fees are paid directly to providers.</p>
       </div></section>
 
-      <section className="section page-width faq-layout"><Reveal>
+      <section className="section page-width faq-layout" id="faq"><Reveal>
         <span className="eyebrow">A few things, clearly answered</span><h2 className="section-title">Before you<br/>make the move.</h2><p className="section-note">A clear plan starts with clear expectations.</p>
       </Reveal><Reveal><Accordion type="single" collapsible>{FAQS.map(([question, answer], i) => <AccordionItem key={question} value={`faq-${i}`}><AccordionTrigger className="faq-question">{question}</AccordionTrigger><AccordionContent className="faq-answer">{answer}</AccordionContent></AccordionItem>)}</Accordion></Reveal></section>
 
-      <section className="page-width hvco-wrap"><Reveal className="hvco"><div><h2 className="hvco-title">Not landing for 60+ days?</h2><p className="hvco-copy">Grab our free 1-page pre-arrival sequence checklist: avoid the €600 White Card border fine, bank Catch-22, and June 1st lease trap.</p></div><Button variant="editorial" className="header-cta hvco-cta" onClick={() => setChecklist(true)}>Send me the free checklist →</Button></Reveal></section>
+      <section className="page-width hvco-wrap" id="checklist"><Reveal className="hvco"><div><h2 className="hvco-title">Not landing for 60+ days?</h2><p className="hvco-copy">Grab our free 3-page pre-arrival sequence checklist: avoid the €600 White Card border fine, bank Catch-22, and June 1st lease trap.</p></div><Button variant="editorial" className="header-cta hvco-cta" onClick={() => setChecklist(true)}>Send me the free checklist →</Button></Reveal></section>
     </main>
 
     <footer className="footer"><div className="page-width"><div className="footer-top"><Wordmark/><Button variant="editorial" className="header-cta" onClick={() => cta()}>Your next chapter starts here <ArrowUpRight/></Button></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Montenegro Landing Pad. A softer landing, nationwide.</span><div className="footer-links"><a href={waLink("Hi, I'm planning a move to Montenegro and have a question about the Landing Pad.")} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight className="inline" size={10}/></a><span>Tivat · Kotor · Budva · Podgorica · Danilovgrad · Kolašin · Bar (and surrounding areas)</span></div></div></div></footer>
