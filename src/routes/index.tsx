@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Check, Home, MapPin, Plane, ShieldCheck, Wifi } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Home, MapPin, Plane, ShieldCheck, Wifi } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { BookingDrawer, ChecklistModal } from '@/components/booking-drawer';
@@ -42,6 +42,17 @@ const CITY_DATA = [
   { transfer: '15–25 minutes', airport: 'From Podgorica Airport (TGD). TIV: 90–120 min.', rent: '€250–€700 / month', rentNote: '1BR €250–€450 · 2BR €400–€700', fiber: 'The practical capital', fiberNote: 'Telekom, ONE & m:tel. Broad urban fiber coverage; confirm installation lead times.' },
   { transfer: '45–60 minutes', airport: 'From Podgorica Airport (TGD). TIV: 60–90 min.', rent: '€300–€750 / month', rentNote: '1BR €300–€500 · 2BR €450–€750', fiber: 'A quieter coastal base', fiberNote: 'Telekom, ONE & m:tel. Strong town-center options; hillside properties need checks.' },
   { transfer: '25–65 minutes', airport: 'Danilovgrad ~25 min from TGD; Kolašin ~65 min. TIV: 120–150 min.', rent: '€250–€650 / month', rentNote: '1BR €250–€400 · 2BR €400–€650', fiber: 'Winter-ready heating & fiber', fiberNote: 'Confirm year-round fiber, reliable heating and winter road access in mountain apartments.' },
+];
+
+const CITY_GUIDES = [
+  [{ label: 'Tivat and Kotor Bay', href: '/locations/tivat-kotor-bay-relocation' as const }],
+  [{ label: 'Budva Riviera', href: '/locations/budva-riviera-relocation' as const }],
+  [{ label: 'Podgorica', href: '/locations/podgorica-relocation' as const }],
+  [{ label: 'Bar and Ulcinj', href: '/locations/bar-ulcinj-relocation' as const }],
+  [
+    { label: 'Kolašin', href: '/locations/kolasin-relocation' as const },
+    { label: 'Danilovgrad', href: '/locations/danilovgrad-relocation' as const },
+  ],
 ];
 
 const FASCINATIONS = [
@@ -215,11 +226,11 @@ function Index() {
   return <>
     <header className="site-header"><div className="page-width header-inner">
       <Wordmark/>
-      <nav className="section-nav" aria-label="Page sections"><Link to="/guides" className="section-nav-link">Guides</Link>{NAV_SECTIONS.map(section => <a key={section.id} href={`#${section.id}`} className={`section-nav-link ${activeSection === section.id ? 'is-active' : ''}`} aria-current={activeSection === section.id ? 'true' : undefined}>{section.label}</a>)}</nav>
+      <nav className="section-nav" aria-label="Page sections"><Link to="/guides" className="section-nav-link">Guides</Link><Link to="/locations" className="section-nav-link">Locations</Link>{NAV_SECTIONS.map(section => <a key={section.id} href={`#${section.id}`} className={`section-nav-link ${activeSection === section.id ? 'is-active' : ''}`} aria-current={activeSection === section.id ? 'true' : undefined}>{section.label}</a>)}</nav>
       <div className="header-right"><Button variant="editorial" className="header-cta" onClick={() => cta()}>Check arrival availability <ArrowUpRight strokeWidth={1.5}/></Button><span className="cap-status"><span className="status-dot"/>2 arrivals/week cap</span></div>
       <div className="mobile-nav">
         <button type="button" className="mobile-nav-trigger" aria-expanded={menuOpen} aria-controls="mobile-section-nav" onClick={() => setMenuOpen(!menuOpen)}>Sections <span>{menuOpen ? '−' : '+'}</span></button>
-        {menuOpen && <nav id="mobile-section-nav" className="mobile-nav-panel" aria-label="Page sections"><Link to="/guides" onClick={() => setMenuOpen(false)}>Guides</Link><button type="button" className="mobile-nav-cta" onClick={() => { setMenuOpen(false); cta(); }}>Check arrival availability ↗</button>{NAV_SECTIONS.map(section => <a key={section.id} href={`#${section.id}`} className={activeSection === section.id ? 'is-active' : ''} aria-current={activeSection === section.id ? 'true' : undefined} onClick={() => setMenuOpen(false)}>{section.label}</a>)}</nav>}
+        {menuOpen && <nav id="mobile-section-nav" className="mobile-nav-panel" aria-label="Page sections"><Link to="/guides" onClick={() => setMenuOpen(false)}>Guides</Link><Link to="/locations" onClick={() => setMenuOpen(false)}>Locations</Link><button type="button" className="mobile-nav-cta" onClick={() => { setMenuOpen(false); cta(); }}>Check arrival availability ↗</button>{NAV_SECTIONS.map(section => <a key={section.id} href={`#${section.id}`} className={activeSection === section.id ? 'is-active' : ''} aria-current={activeSection === section.id ? 'true' : undefined} onClick={() => setMenuOpen(false)}>{section.label}</a>)}</nav>}
       </div>
     </div></header>
 
@@ -272,7 +283,9 @@ function Index() {
             <div className="city-stat"><span className="stat-label"><Home size={14} strokeWidth={1.5}/>Long-term rental benchmark</span><div className="stat-value">{context?.rent}</div><p className="stat-note">{context?.rentNote}<br/>Indicative ranges, not live quotes.</p></div>
             <div className="city-stat"><span className="stat-label"><Wifi size={14} strokeWidth={1.5}/>Your work-from-anywhere setup</span><div className="stat-value">{context?.fiber}</div><p className="stat-note">{context?.fiberNote}</p></div>
             <p className="city-ecosystem">Includes vetted introductions to local health clinics, insurance brokers, and schools in each hub.</p>
+            <div className="city-guide-links">{CITY_GUIDES[city]?.map(guide => <Link key={guide.href} to={guide.href} className="city-guide-link">Read full {guide.label} relocation guide <ArrowRight size={12}/></Link>)}</div>
           </motion.div></AnimatePresence>
+          <div className="city-guide-index"><span>All hub guides</span>{CITY_GUIDES.flat().map(guide => <Link key={guide.href} to={guide.href} className="city-guide-link">{guide.label} <ArrowRight size={12}/></Link>)}</div>
         </Reveal>
       </section>
 
@@ -369,7 +382,7 @@ function Index() {
       <section className="page-width hvco-wrap" id="checklist"><Reveal className="hvco"><div><h2 className="hvco-title">Not landing for 60+ days?</h2><p className="hvco-copy">{`Grab our ${CHECKLIST_NAME}: avoid the €600 White Card border fine, bank Catch-22, and June 1st lease trap.`}</p></div><Button variant="editorial" className="header-cta hvco-cta" onClick={() => setChecklist(true)}>Send me the free checklist →</Button></Reveal></section>
     </main>
 
-    <footer className="footer"><div className="page-width"><div className="footer-top"><Wordmark/><Button variant="editorial" className="header-cta" onClick={() => cta()}>Your next chapter starts here <ArrowUpRight/></Button></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Montenegro Landing Pad. A softer landing, nationwide.</span><div className="footer-links"><Link to="/guides">Guides</Link><a href={waLink("Hi, I'm planning a move to Montenegro and have a question about the Landing Pad.")} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight className="inline" size={10}/></a><span>Tivat · Kotor · Budva · Podgorica · Danilovgrad · Kolašin · Bar (and surrounding areas)</span></div></div></div></footer>
+    <footer className="footer"><div className="page-width"><div className="footer-top"><Wordmark/><Button variant="editorial" className="header-cta" onClick={() => cta()}>Your next chapter starts here <ArrowUpRight/></Button></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Montenegro Landing Pad. A softer landing, nationwide.</span><div className="footer-links"><Link to="/guides">Guides</Link><Link to="/locations">Locations</Link><Link to="/services/property-watch-and-maintenance">Property Watch</Link><Link to="/about/our-29-month-montenegro-story">Our story</Link><Link to="/resources/montenegro-expat-glossary">Glossary</Link><a href={waLink("Hi, I'm planning a move to Montenegro and have a question about the Landing Pad.")} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight className="inline" size={10}/></a><span>Tivat · Kotor · Budva · Podgorica · Danilovgrad · Kolašin · Bar (and surrounding areas)</span></div></div></div></footer>
     <BookingDrawer key={bookPkg} pkg={bookPkg} open={booking} onOpenChange={setBooking}/>
     <ChecklistModal open={checklist} onOpenChange={setChecklist}/>
   </>;

@@ -1,0 +1,1 @@
+import{o as e}from"./matchContext-hajpKJ4K.js";import{K as t}from"./index-DJX78Fnt.js";var n=e(),r=()=>(0,n.jsx)(t,{});export{r as component};

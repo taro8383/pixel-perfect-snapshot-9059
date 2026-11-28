@@ -13,10 +13,32 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AboutOur29MonthMontenegroStoryRouteImport } from './routes/about/our-29-month-montenegro-story'
 import { Route as GuidesIndexRouteImport } from './routes/guides/index'
+import { Route as GuidesApostillesAndCourtTranslatorsMontenegroRouteImport } from './routes/guides/apostilles-and-court-translators-montenegro'
 import { Route as GuidesBankAccountAndResidencyCatch22RouteImport } from './routes/guides/bank-account-and-residency-catch-22'
+import { Route as GuidesBuyingACarAndDrivingInMontenegroRouteImport } from './routes/guides/buying-a-car-and-driving-in-montenegro'
+import { Route as GuidesCostOfLivingMontenegro2026RouteImport } from './routes/guides/cost-of-living-montenegro-2026'
+import { Route as GuidesFindingReliableTradespeopleMontenegroRouteImport } from './routes/guides/finding-reliable-tradespeople-montenegro'
+import { Route as GuidesMontenegroPrivateHealthcareAndInsuranceRouteImport } from './routes/guides/montenegro-private-healthcare-and-insurance'
 import { Route as GuidesMontenegroRelocationConciergeVsLawFirmRouteImport } from './routes/guides/montenegro-relocation-concierge-vs-law-firm'
 import { Route as GuidesMontenegroResidencyRoutes20262027RouteImport } from './routes/guides/montenegro-residency-routes-2026-2027'
+import { Route as GuidesMontenegroSimEsimAndLocalAppsRouteImport } from './routes/guides/montenegro-sim-esim-and-local-apps'
+import { Route as GuidesMontenegroUtilitiesEpcgWaterInternetRouteImport } from './routes/guides/montenegro-utilities-epcg-water-internet'
+import { Route as GuidesMovingToMontenegroChecklistRouteImport } from './routes/guides/moving-to-montenegro-checklist'
+import { Route as GuidesMovingToMontenegroFromUkUsEuRouteImport } from './routes/guides/moving-to-montenegro-from-uk-us-eu'
+import { Route as GuidesMovingToMontenegroWithFamilyAndPetsRouteImport } from './routes/guides/moving-to-montenegro-with-family-and-pets'
+import { Route as GuidesRentingApartmentMontenegroLongTermRouteImport } from './routes/guides/renting-apartment-montenegro-long-term'
+import { Route as GuidesWhiteCardBijeliKartonRegistrationRouteImport } from './routes/guides/white-card-bijeli-karton-registration'
+import { Route as LocationsIndexRouteImport } from './routes/locations/index'
+import { Route as LocationsBarUlcinjRelocationRouteImport } from './routes/locations/bar-ulcinj-relocation'
+import { Route as LocationsBudvaRivieraRelocationRouteImport } from './routes/locations/budva-riviera-relocation'
+import { Route as LocationsDanilovgradRelocationRouteImport } from './routes/locations/danilovgrad-relocation'
+import { Route as LocationsKolasinRelocationRouteImport } from './routes/locations/kolasin-relocation'
+import { Route as LocationsPodgoricaRelocationRouteImport } from './routes/locations/podgorica-relocation'
+import { Route as LocationsTivatKotorBayRelocationRouteImport } from './routes/locations/tivat-kotor-bay-relocation'
+import { Route as ResourcesMontenegroExpatGlossaryRouteImport } from './routes/resources/montenegro-expat-glossary'
+import { Route as ServicesPropertyWatchAndMaintenanceRouteImport } from './routes/services/property-watch-and-maintenance'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -37,15 +59,51 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AboutOur29MonthMontenegroStoryRoute =
+  AboutOur29MonthMontenegroStoryRouteImport.update({
+    id: '/about/our-29-month-montenegro-story',
+    path: '/about/our-29-month-montenegro-story',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const GuidesIndexRoute = GuidesIndexRouteImport.update({
   id: '/guides/',
   path: '/guides/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuidesApostillesAndCourtTranslatorsMontenegroRoute =
+  GuidesApostillesAndCourtTranslatorsMontenegroRouteImport.update({
+    id: '/guides/apostilles-and-court-translators-montenegro',
+    path: '/guides/apostilles-and-court-translators-montenegro',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const GuidesBankAccountAndResidencyCatch22Route =
   GuidesBankAccountAndResidencyCatch22RouteImport.update({
     id: '/guides/bank-account-and-residency-catch-22',
     path: '/guides/bank-account-and-residency-catch-22',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesBuyingACarAndDrivingInMontenegroRoute =
+  GuidesBuyingACarAndDrivingInMontenegroRouteImport.update({
+    id: '/guides/buying-a-car-and-driving-in-montenegro',
+    path: '/guides/buying-a-car-and-driving-in-montenegro',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesCostOfLivingMontenegro2026Route =
+  GuidesCostOfLivingMontenegro2026RouteImport.update({
+    id: '/guides/cost-of-living-montenegro-2026',
+    path: '/guides/cost-of-living-montenegro-2026',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesFindingReliableTradespeopleMontenegroRoute =
+  GuidesFindingReliableTradespeopleMontenegroRouteImport.update({
+    id: '/guides/finding-reliable-tradespeople-montenegro',
+    path: '/guides/finding-reliable-tradespeople-montenegro',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesMontenegroPrivateHealthcareAndInsuranceRoute =
+  GuidesMontenegroPrivateHealthcareAndInsuranceRouteImport.update({
+    id: '/guides/montenegro-private-healthcare-and-insurance',
+    path: '/guides/montenegro-private-healthcare-and-insurance',
     getParentRoute: () => rootRouteImport,
   } as any)
 const GuidesMontenegroRelocationConciergeVsLawFirmRoute =
@@ -60,24 +118,163 @@ const GuidesMontenegroResidencyRoutes20262027Route =
     path: '/guides/montenegro-residency-routes-2026-2027',
     getParentRoute: () => rootRouteImport,
   } as any)
+const GuidesMontenegroSimEsimAndLocalAppsRoute =
+  GuidesMontenegroSimEsimAndLocalAppsRouteImport.update({
+    id: '/guides/montenegro-sim-esim-and-local-apps',
+    path: '/guides/montenegro-sim-esim-and-local-apps',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesMontenegroUtilitiesEpcgWaterInternetRoute =
+  GuidesMontenegroUtilitiesEpcgWaterInternetRouteImport.update({
+    id: '/guides/montenegro-utilities-epcg-water-internet',
+    path: '/guides/montenegro-utilities-epcg-water-internet',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesMovingToMontenegroChecklistRoute =
+  GuidesMovingToMontenegroChecklistRouteImport.update({
+    id: '/guides/moving-to-montenegro-checklist',
+    path: '/guides/moving-to-montenegro-checklist',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesMovingToMontenegroFromUkUsEuRoute =
+  GuidesMovingToMontenegroFromUkUsEuRouteImport.update({
+    id: '/guides/moving-to-montenegro-from-uk-us-eu',
+    path: '/guides/moving-to-montenegro-from-uk-us-eu',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesMovingToMontenegroWithFamilyAndPetsRoute =
+  GuidesMovingToMontenegroWithFamilyAndPetsRouteImport.update({
+    id: '/guides/moving-to-montenegro-with-family-and-pets',
+    path: '/guides/moving-to-montenegro-with-family-and-pets',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesRentingApartmentMontenegroLongTermRoute =
+  GuidesRentingApartmentMontenegroLongTermRouteImport.update({
+    id: '/guides/renting-apartment-montenegro-long-term',
+    path: '/guides/renting-apartment-montenegro-long-term',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesWhiteCardBijeliKartonRegistrationRoute =
+  GuidesWhiteCardBijeliKartonRegistrationRouteImport.update({
+    id: '/guides/white-card-bijeli-karton-registration',
+    path: '/guides/white-card-bijeli-karton-registration',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LocationsIndexRoute = LocationsIndexRouteImport.update({
+  id: '/locations/',
+  path: '/locations/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationsBarUlcinjRelocationRoute =
+  LocationsBarUlcinjRelocationRouteImport.update({
+    id: '/locations/bar-ulcinj-relocation',
+    path: '/locations/bar-ulcinj-relocation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LocationsBudvaRivieraRelocationRoute =
+  LocationsBudvaRivieraRelocationRouteImport.update({
+    id: '/locations/budva-riviera-relocation',
+    path: '/locations/budva-riviera-relocation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LocationsDanilovgradRelocationRoute =
+  LocationsDanilovgradRelocationRouteImport.update({
+    id: '/locations/danilovgrad-relocation',
+    path: '/locations/danilovgrad-relocation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LocationsKolasinRelocationRoute =
+  LocationsKolasinRelocationRouteImport.update({
+    id: '/locations/kolasin-relocation',
+    path: '/locations/kolasin-relocation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LocationsPodgoricaRelocationRoute =
+  LocationsPodgoricaRelocationRouteImport.update({
+    id: '/locations/podgorica-relocation',
+    path: '/locations/podgorica-relocation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LocationsTivatKotorBayRelocationRoute =
+  LocationsTivatKotorBayRelocationRouteImport.update({
+    id: '/locations/tivat-kotor-bay-relocation',
+    path: '/locations/tivat-kotor-bay-relocation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ResourcesMontenegroExpatGlossaryRoute =
+  ResourcesMontenegroExpatGlossaryRouteImport.update({
+    id: '/resources/montenegro-expat-glossary',
+    path: '/resources/montenegro-expat-glossary',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesPropertyWatchAndMaintenanceRoute =
+  ServicesPropertyWatchAndMaintenanceRouteImport.update({
+    id: '/services/property-watch-and-maintenance',
+    path: '/services/property-watch-and-maintenance',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/about/our-29-month-montenegro-story': typeof AboutOur29MonthMontenegroStoryRoute
+  '/guides/apostilles-and-court-translators-montenegro': typeof GuidesApostillesAndCourtTranslatorsMontenegroRoute
   '/guides/bank-account-and-residency-catch-22': typeof GuidesBankAccountAndResidencyCatch22Route
+  '/guides/buying-a-car-and-driving-in-montenegro': typeof GuidesBuyingACarAndDrivingInMontenegroRoute
+  '/guides/cost-of-living-montenegro-2026': typeof GuidesCostOfLivingMontenegro2026Route
+  '/guides/finding-reliable-tradespeople-montenegro': typeof GuidesFindingReliableTradespeopleMontenegroRoute
+  '/guides/montenegro-private-healthcare-and-insurance': typeof GuidesMontenegroPrivateHealthcareAndInsuranceRoute
   '/guides/montenegro-relocation-concierge-vs-law-firm': typeof GuidesMontenegroRelocationConciergeVsLawFirmRoute
   '/guides/montenegro-residency-routes-2026-2027': typeof GuidesMontenegroResidencyRoutes20262027Route
+  '/guides/montenegro-sim-esim-and-local-apps': typeof GuidesMontenegroSimEsimAndLocalAppsRoute
+  '/guides/montenegro-utilities-epcg-water-internet': typeof GuidesMontenegroUtilitiesEpcgWaterInternetRoute
+  '/guides/moving-to-montenegro-checklist': typeof GuidesMovingToMontenegroChecklistRoute
+  '/guides/moving-to-montenegro-from-uk-us-eu': typeof GuidesMovingToMontenegroFromUkUsEuRoute
+  '/guides/moving-to-montenegro-with-family-and-pets': typeof GuidesMovingToMontenegroWithFamilyAndPetsRoute
+  '/guides/renting-apartment-montenegro-long-term': typeof GuidesRentingApartmentMontenegroLongTermRoute
+  '/guides/white-card-bijeli-karton-registration': typeof GuidesWhiteCardBijeliKartonRegistrationRoute
+  '/locations/bar-ulcinj-relocation': typeof LocationsBarUlcinjRelocationRoute
+  '/locations/budva-riviera-relocation': typeof LocationsBudvaRivieraRelocationRoute
+  '/locations/danilovgrad-relocation': typeof LocationsDanilovgradRelocationRoute
+  '/locations/kolasin-relocation': typeof LocationsKolasinRelocationRoute
+  '/locations/podgorica-relocation': typeof LocationsPodgoricaRelocationRoute
+  '/locations/tivat-kotor-bay-relocation': typeof LocationsTivatKotorBayRelocationRoute
+  '/resources/montenegro-expat-glossary': typeof ResourcesMontenegroExpatGlossaryRoute
+  '/services/property-watch-and-maintenance': typeof ServicesPropertyWatchAndMaintenanceRoute
   '/guides/': typeof GuidesIndexRoute
+  '/locations/': typeof LocationsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/about/our-29-month-montenegro-story': typeof AboutOur29MonthMontenegroStoryRoute
+  '/guides/apostilles-and-court-translators-montenegro': typeof GuidesApostillesAndCourtTranslatorsMontenegroRoute
   '/guides/bank-account-and-residency-catch-22': typeof GuidesBankAccountAndResidencyCatch22Route
+  '/guides/buying-a-car-and-driving-in-montenegro': typeof GuidesBuyingACarAndDrivingInMontenegroRoute
+  '/guides/cost-of-living-montenegro-2026': typeof GuidesCostOfLivingMontenegro2026Route
+  '/guides/finding-reliable-tradespeople-montenegro': typeof GuidesFindingReliableTradespeopleMontenegroRoute
+  '/guides/montenegro-private-healthcare-and-insurance': typeof GuidesMontenegroPrivateHealthcareAndInsuranceRoute
   '/guides/montenegro-relocation-concierge-vs-law-firm': typeof GuidesMontenegroRelocationConciergeVsLawFirmRoute
   '/guides/montenegro-residency-routes-2026-2027': typeof GuidesMontenegroResidencyRoutes20262027Route
+  '/guides/montenegro-sim-esim-and-local-apps': typeof GuidesMontenegroSimEsimAndLocalAppsRoute
+  '/guides/montenegro-utilities-epcg-water-internet': typeof GuidesMontenegroUtilitiesEpcgWaterInternetRoute
+  '/guides/moving-to-montenegro-checklist': typeof GuidesMovingToMontenegroChecklistRoute
+  '/guides/moving-to-montenegro-from-uk-us-eu': typeof GuidesMovingToMontenegroFromUkUsEuRoute
+  '/guides/moving-to-montenegro-with-family-and-pets': typeof GuidesMovingToMontenegroWithFamilyAndPetsRoute
+  '/guides/renting-apartment-montenegro-long-term': typeof GuidesRentingApartmentMontenegroLongTermRoute
+  '/guides/white-card-bijeli-karton-registration': typeof GuidesWhiteCardBijeliKartonRegistrationRoute
+  '/locations/bar-ulcinj-relocation': typeof LocationsBarUlcinjRelocationRoute
+  '/locations/budva-riviera-relocation': typeof LocationsBudvaRivieraRelocationRoute
+  '/locations/danilovgrad-relocation': typeof LocationsDanilovgradRelocationRoute
+  '/locations/kolasin-relocation': typeof LocationsKolasinRelocationRoute
+  '/locations/podgorica-relocation': typeof LocationsPodgoricaRelocationRoute
+  '/locations/tivat-kotor-bay-relocation': typeof LocationsTivatKotorBayRelocationRoute
+  '/resources/montenegro-expat-glossary': typeof ResourcesMontenegroExpatGlossaryRoute
+  '/services/property-watch-and-maintenance': typeof ServicesPropertyWatchAndMaintenanceRoute
   '/guides': typeof GuidesIndexRoute
+  '/locations': typeof LocationsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -85,10 +282,32 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/about/our-29-month-montenegro-story': typeof AboutOur29MonthMontenegroStoryRoute
+  '/guides/apostilles-and-court-translators-montenegro': typeof GuidesApostillesAndCourtTranslatorsMontenegroRoute
   '/guides/bank-account-and-residency-catch-22': typeof GuidesBankAccountAndResidencyCatch22Route
+  '/guides/buying-a-car-and-driving-in-montenegro': typeof GuidesBuyingACarAndDrivingInMontenegroRoute
+  '/guides/cost-of-living-montenegro-2026': typeof GuidesCostOfLivingMontenegro2026Route
+  '/guides/finding-reliable-tradespeople-montenegro': typeof GuidesFindingReliableTradespeopleMontenegroRoute
+  '/guides/montenegro-private-healthcare-and-insurance': typeof GuidesMontenegroPrivateHealthcareAndInsuranceRoute
   '/guides/montenegro-relocation-concierge-vs-law-firm': typeof GuidesMontenegroRelocationConciergeVsLawFirmRoute
   '/guides/montenegro-residency-routes-2026-2027': typeof GuidesMontenegroResidencyRoutes20262027Route
+  '/guides/montenegro-sim-esim-and-local-apps': typeof GuidesMontenegroSimEsimAndLocalAppsRoute
+  '/guides/montenegro-utilities-epcg-water-internet': typeof GuidesMontenegroUtilitiesEpcgWaterInternetRoute
+  '/guides/moving-to-montenegro-checklist': typeof GuidesMovingToMontenegroChecklistRoute
+  '/guides/moving-to-montenegro-from-uk-us-eu': typeof GuidesMovingToMontenegroFromUkUsEuRoute
+  '/guides/moving-to-montenegro-with-family-and-pets': typeof GuidesMovingToMontenegroWithFamilyAndPetsRoute
+  '/guides/renting-apartment-montenegro-long-term': typeof GuidesRentingApartmentMontenegroLongTermRoute
+  '/guides/white-card-bijeli-karton-registration': typeof GuidesWhiteCardBijeliKartonRegistrationRoute
+  '/locations/bar-ulcinj-relocation': typeof LocationsBarUlcinjRelocationRoute
+  '/locations/budva-riviera-relocation': typeof LocationsBudvaRivieraRelocationRoute
+  '/locations/danilovgrad-relocation': typeof LocationsDanilovgradRelocationRoute
+  '/locations/kolasin-relocation': typeof LocationsKolasinRelocationRoute
+  '/locations/podgorica-relocation': typeof LocationsPodgoricaRelocationRoute
+  '/locations/tivat-kotor-bay-relocation': typeof LocationsTivatKotorBayRelocationRoute
+  '/resources/montenegro-expat-glossary': typeof ResourcesMontenegroExpatGlossaryRoute
+  '/services/property-watch-and-maintenance': typeof ServicesPropertyWatchAndMaintenanceRoute
   '/guides/': typeof GuidesIndexRoute
+  '/locations/': typeof LocationsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -96,39 +315,127 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/admin'
+    | '/about/our-29-month-montenegro-story'
+    | '/guides/apostilles-and-court-translators-montenegro'
     | '/guides/bank-account-and-residency-catch-22'
+    | '/guides/buying-a-car-and-driving-in-montenegro'
+    | '/guides/cost-of-living-montenegro-2026'
+    | '/guides/finding-reliable-tradespeople-montenegro'
+    | '/guides/montenegro-private-healthcare-and-insurance'
     | '/guides/montenegro-relocation-concierge-vs-law-firm'
     | '/guides/montenegro-residency-routes-2026-2027'
+    | '/guides/montenegro-sim-esim-and-local-apps'
+    | '/guides/montenegro-utilities-epcg-water-internet'
+    | '/guides/moving-to-montenegro-checklist'
+    | '/guides/moving-to-montenegro-from-uk-us-eu'
+    | '/guides/moving-to-montenegro-with-family-and-pets'
+    | '/guides/renting-apartment-montenegro-long-term'
+    | '/guides/white-card-bijeli-karton-registration'
+    | '/locations/bar-ulcinj-relocation'
+    | '/locations/budva-riviera-relocation'
+    | '/locations/danilovgrad-relocation'
+    | '/locations/kolasin-relocation'
+    | '/locations/podgorica-relocation'
+    | '/locations/tivat-kotor-bay-relocation'
+    | '/resources/montenegro-expat-glossary'
+    | '/services/property-watch-and-maintenance'
     | '/guides/'
+    | '/locations/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/admin'
+    | '/about/our-29-month-montenegro-story'
+    | '/guides/apostilles-and-court-translators-montenegro'
     | '/guides/bank-account-and-residency-catch-22'
+    | '/guides/buying-a-car-and-driving-in-montenegro'
+    | '/guides/cost-of-living-montenegro-2026'
+    | '/guides/finding-reliable-tradespeople-montenegro'
+    | '/guides/montenegro-private-healthcare-and-insurance'
     | '/guides/montenegro-relocation-concierge-vs-law-firm'
     | '/guides/montenegro-residency-routes-2026-2027'
+    | '/guides/montenegro-sim-esim-and-local-apps'
+    | '/guides/montenegro-utilities-epcg-water-internet'
+    | '/guides/moving-to-montenegro-checklist'
+    | '/guides/moving-to-montenegro-from-uk-us-eu'
+    | '/guides/moving-to-montenegro-with-family-and-pets'
+    | '/guides/renting-apartment-montenegro-long-term'
+    | '/guides/white-card-bijeli-karton-registration'
+    | '/locations/bar-ulcinj-relocation'
+    | '/locations/budva-riviera-relocation'
+    | '/locations/danilovgrad-relocation'
+    | '/locations/kolasin-relocation'
+    | '/locations/podgorica-relocation'
+    | '/locations/tivat-kotor-bay-relocation'
+    | '/resources/montenegro-expat-glossary'
+    | '/services/property-watch-and-maintenance'
     | '/guides'
+    | '/locations'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
     | '/_authenticated/admin'
+    | '/about/our-29-month-montenegro-story'
+    | '/guides/apostilles-and-court-translators-montenegro'
     | '/guides/bank-account-and-residency-catch-22'
+    | '/guides/buying-a-car-and-driving-in-montenegro'
+    | '/guides/cost-of-living-montenegro-2026'
+    | '/guides/finding-reliable-tradespeople-montenegro'
+    | '/guides/montenegro-private-healthcare-and-insurance'
     | '/guides/montenegro-relocation-concierge-vs-law-firm'
     | '/guides/montenegro-residency-routes-2026-2027'
+    | '/guides/montenegro-sim-esim-and-local-apps'
+    | '/guides/montenegro-utilities-epcg-water-internet'
+    | '/guides/moving-to-montenegro-checklist'
+    | '/guides/moving-to-montenegro-from-uk-us-eu'
+    | '/guides/moving-to-montenegro-with-family-and-pets'
+    | '/guides/renting-apartment-montenegro-long-term'
+    | '/guides/white-card-bijeli-karton-registration'
+    | '/locations/bar-ulcinj-relocation'
+    | '/locations/budva-riviera-relocation'
+    | '/locations/danilovgrad-relocation'
+    | '/locations/kolasin-relocation'
+    | '/locations/podgorica-relocation'
+    | '/locations/tivat-kotor-bay-relocation'
+    | '/resources/montenegro-expat-glossary'
+    | '/services/property-watch-and-maintenance'
     | '/guides/'
+    | '/locations/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  AboutOur29MonthMontenegroStoryRoute: typeof AboutOur29MonthMontenegroStoryRoute
+  GuidesApostillesAndCourtTranslatorsMontenegroRoute: typeof GuidesApostillesAndCourtTranslatorsMontenegroRoute
   GuidesBankAccountAndResidencyCatch22Route: typeof GuidesBankAccountAndResidencyCatch22Route
+  GuidesBuyingACarAndDrivingInMontenegroRoute: typeof GuidesBuyingACarAndDrivingInMontenegroRoute
+  GuidesCostOfLivingMontenegro2026Route: typeof GuidesCostOfLivingMontenegro2026Route
+  GuidesFindingReliableTradespeopleMontenegroRoute: typeof GuidesFindingReliableTradespeopleMontenegroRoute
+  GuidesMontenegroPrivateHealthcareAndInsuranceRoute: typeof GuidesMontenegroPrivateHealthcareAndInsuranceRoute
   GuidesMontenegroRelocationConciergeVsLawFirmRoute: typeof GuidesMontenegroRelocationConciergeVsLawFirmRoute
   GuidesMontenegroResidencyRoutes20262027Route: typeof GuidesMontenegroResidencyRoutes20262027Route
+  GuidesMontenegroSimEsimAndLocalAppsRoute: typeof GuidesMontenegroSimEsimAndLocalAppsRoute
+  GuidesMontenegroUtilitiesEpcgWaterInternetRoute: typeof GuidesMontenegroUtilitiesEpcgWaterInternetRoute
+  GuidesMovingToMontenegroChecklistRoute: typeof GuidesMovingToMontenegroChecklistRoute
+  GuidesMovingToMontenegroFromUkUsEuRoute: typeof GuidesMovingToMontenegroFromUkUsEuRoute
+  GuidesMovingToMontenegroWithFamilyAndPetsRoute: typeof GuidesMovingToMontenegroWithFamilyAndPetsRoute
+  GuidesRentingApartmentMontenegroLongTermRoute: typeof GuidesRentingApartmentMontenegroLongTermRoute
+  GuidesWhiteCardBijeliKartonRegistrationRoute: typeof GuidesWhiteCardBijeliKartonRegistrationRoute
+  LocationsBarUlcinjRelocationRoute: typeof LocationsBarUlcinjRelocationRoute
+  LocationsBudvaRivieraRelocationRoute: typeof LocationsBudvaRivieraRelocationRoute
+  LocationsDanilovgradRelocationRoute: typeof LocationsDanilovgradRelocationRoute
+  LocationsKolasinRelocationRoute: typeof LocationsKolasinRelocationRoute
+  LocationsPodgoricaRelocationRoute: typeof LocationsPodgoricaRelocationRoute
+  LocationsTivatKotorBayRelocationRoute: typeof LocationsTivatKotorBayRelocationRoute
+  ResourcesMontenegroExpatGlossaryRoute: typeof ResourcesMontenegroExpatGlossaryRoute
+  ServicesPropertyWatchAndMaintenanceRoute: typeof ServicesPropertyWatchAndMaintenanceRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
+  LocationsIndexRoute: typeof LocationsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -161,6 +468,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/about/our-29-month-montenegro-story': {
+      id: '/about/our-29-month-montenegro-story'
+      path: '/about/our-29-month-montenegro-story'
+      fullPath: '/about/our-29-month-montenegro-story'
+      preLoaderRoute: typeof AboutOur29MonthMontenegroStoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guides/': {
       id: '/guides/'
       path: '/guides'
@@ -168,11 +482,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuidesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/apostilles-and-court-translators-montenegro': {
+      id: '/guides/apostilles-and-court-translators-montenegro'
+      path: '/guides/apostilles-and-court-translators-montenegro'
+      fullPath: '/guides/apostilles-and-court-translators-montenegro'
+      preLoaderRoute: typeof GuidesApostillesAndCourtTranslatorsMontenegroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guides/bank-account-and-residency-catch-22': {
       id: '/guides/bank-account-and-residency-catch-22'
       path: '/guides/bank-account-and-residency-catch-22'
       fullPath: '/guides/bank-account-and-residency-catch-22'
       preLoaderRoute: typeof GuidesBankAccountAndResidencyCatch22RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/buying-a-car-and-driving-in-montenegro': {
+      id: '/guides/buying-a-car-and-driving-in-montenegro'
+      path: '/guides/buying-a-car-and-driving-in-montenegro'
+      fullPath: '/guides/buying-a-car-and-driving-in-montenegro'
+      preLoaderRoute: typeof GuidesBuyingACarAndDrivingInMontenegroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/cost-of-living-montenegro-2026': {
+      id: '/guides/cost-of-living-montenegro-2026'
+      path: '/guides/cost-of-living-montenegro-2026'
+      fullPath: '/guides/cost-of-living-montenegro-2026'
+      preLoaderRoute: typeof GuidesCostOfLivingMontenegro2026RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/finding-reliable-tradespeople-montenegro': {
+      id: '/guides/finding-reliable-tradespeople-montenegro'
+      path: '/guides/finding-reliable-tradespeople-montenegro'
+      fullPath: '/guides/finding-reliable-tradespeople-montenegro'
+      preLoaderRoute: typeof GuidesFindingReliableTradespeopleMontenegroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/montenegro-private-healthcare-and-insurance': {
+      id: '/guides/montenegro-private-healthcare-and-insurance'
+      path: '/guides/montenegro-private-healthcare-and-insurance'
+      fullPath: '/guides/montenegro-private-healthcare-and-insurance'
+      preLoaderRoute: typeof GuidesMontenegroPrivateHealthcareAndInsuranceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guides/montenegro-relocation-concierge-vs-law-firm': {
@@ -187,6 +536,118 @@ declare module '@tanstack/react-router' {
       path: '/guides/montenegro-residency-routes-2026-2027'
       fullPath: '/guides/montenegro-residency-routes-2026-2027'
       preLoaderRoute: typeof GuidesMontenegroResidencyRoutes20262027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/montenegro-sim-esim-and-local-apps': {
+      id: '/guides/montenegro-sim-esim-and-local-apps'
+      path: '/guides/montenegro-sim-esim-and-local-apps'
+      fullPath: '/guides/montenegro-sim-esim-and-local-apps'
+      preLoaderRoute: typeof GuidesMontenegroSimEsimAndLocalAppsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/montenegro-utilities-epcg-water-internet': {
+      id: '/guides/montenegro-utilities-epcg-water-internet'
+      path: '/guides/montenegro-utilities-epcg-water-internet'
+      fullPath: '/guides/montenegro-utilities-epcg-water-internet'
+      preLoaderRoute: typeof GuidesMontenegroUtilitiesEpcgWaterInternetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/moving-to-montenegro-checklist': {
+      id: '/guides/moving-to-montenegro-checklist'
+      path: '/guides/moving-to-montenegro-checklist'
+      fullPath: '/guides/moving-to-montenegro-checklist'
+      preLoaderRoute: typeof GuidesMovingToMontenegroChecklistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/moving-to-montenegro-from-uk-us-eu': {
+      id: '/guides/moving-to-montenegro-from-uk-us-eu'
+      path: '/guides/moving-to-montenegro-from-uk-us-eu'
+      fullPath: '/guides/moving-to-montenegro-from-uk-us-eu'
+      preLoaderRoute: typeof GuidesMovingToMontenegroFromUkUsEuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/moving-to-montenegro-with-family-and-pets': {
+      id: '/guides/moving-to-montenegro-with-family-and-pets'
+      path: '/guides/moving-to-montenegro-with-family-and-pets'
+      fullPath: '/guides/moving-to-montenegro-with-family-and-pets'
+      preLoaderRoute: typeof GuidesMovingToMontenegroWithFamilyAndPetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/renting-apartment-montenegro-long-term': {
+      id: '/guides/renting-apartment-montenegro-long-term'
+      path: '/guides/renting-apartment-montenegro-long-term'
+      fullPath: '/guides/renting-apartment-montenegro-long-term'
+      preLoaderRoute: typeof GuidesRentingApartmentMontenegroLongTermRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/white-card-bijeli-karton-registration': {
+      id: '/guides/white-card-bijeli-karton-registration'
+      path: '/guides/white-card-bijeli-karton-registration'
+      fullPath: '/guides/white-card-bijeli-karton-registration'
+      preLoaderRoute: typeof GuidesWhiteCardBijeliKartonRegistrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/': {
+      id: '/locations/'
+      path: '/locations'
+      fullPath: '/locations/'
+      preLoaderRoute: typeof LocationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/bar-ulcinj-relocation': {
+      id: '/locations/bar-ulcinj-relocation'
+      path: '/locations/bar-ulcinj-relocation'
+      fullPath: '/locations/bar-ulcinj-relocation'
+      preLoaderRoute: typeof LocationsBarUlcinjRelocationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/budva-riviera-relocation': {
+      id: '/locations/budva-riviera-relocation'
+      path: '/locations/budva-riviera-relocation'
+      fullPath: '/locations/budva-riviera-relocation'
+      preLoaderRoute: typeof LocationsBudvaRivieraRelocationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/danilovgrad-relocation': {
+      id: '/locations/danilovgrad-relocation'
+      path: '/locations/danilovgrad-relocation'
+      fullPath: '/locations/danilovgrad-relocation'
+      preLoaderRoute: typeof LocationsDanilovgradRelocationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/kolasin-relocation': {
+      id: '/locations/kolasin-relocation'
+      path: '/locations/kolasin-relocation'
+      fullPath: '/locations/kolasin-relocation'
+      preLoaderRoute: typeof LocationsKolasinRelocationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/podgorica-relocation': {
+      id: '/locations/podgorica-relocation'
+      path: '/locations/podgorica-relocation'
+      fullPath: '/locations/podgorica-relocation'
+      preLoaderRoute: typeof LocationsPodgoricaRelocationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/tivat-kotor-bay-relocation': {
+      id: '/locations/tivat-kotor-bay-relocation'
+      path: '/locations/tivat-kotor-bay-relocation'
+      fullPath: '/locations/tivat-kotor-bay-relocation'
+      preLoaderRoute: typeof LocationsTivatKotorBayRelocationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/montenegro-expat-glossary': {
+      id: '/resources/montenegro-expat-glossary'
+      path: '/resources/montenegro-expat-glossary'
+      fullPath: '/resources/montenegro-expat-glossary'
+      preLoaderRoute: typeof ResourcesMontenegroExpatGlossaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/property-watch-and-maintenance': {
+      id: '/services/property-watch-and-maintenance'
+      path: '/services/property-watch-and-maintenance'
+      fullPath: '/services/property-watch-and-maintenance'
+      preLoaderRoute: typeof ServicesPropertyWatchAndMaintenanceRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -207,13 +668,47 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  AboutOur29MonthMontenegroStoryRoute: AboutOur29MonthMontenegroStoryRoute,
+  GuidesApostillesAndCourtTranslatorsMontenegroRoute:
+    GuidesApostillesAndCourtTranslatorsMontenegroRoute,
   GuidesBankAccountAndResidencyCatch22Route:
     GuidesBankAccountAndResidencyCatch22Route,
+  GuidesBuyingACarAndDrivingInMontenegroRoute:
+    GuidesBuyingACarAndDrivingInMontenegroRoute,
+  GuidesCostOfLivingMontenegro2026Route: GuidesCostOfLivingMontenegro2026Route,
+  GuidesFindingReliableTradespeopleMontenegroRoute:
+    GuidesFindingReliableTradespeopleMontenegroRoute,
+  GuidesMontenegroPrivateHealthcareAndInsuranceRoute:
+    GuidesMontenegroPrivateHealthcareAndInsuranceRoute,
   GuidesMontenegroRelocationConciergeVsLawFirmRoute:
     GuidesMontenegroRelocationConciergeVsLawFirmRoute,
   GuidesMontenegroResidencyRoutes20262027Route:
     GuidesMontenegroResidencyRoutes20262027Route,
+  GuidesMontenegroSimEsimAndLocalAppsRoute:
+    GuidesMontenegroSimEsimAndLocalAppsRoute,
+  GuidesMontenegroUtilitiesEpcgWaterInternetRoute:
+    GuidesMontenegroUtilitiesEpcgWaterInternetRoute,
+  GuidesMovingToMontenegroChecklistRoute:
+    GuidesMovingToMontenegroChecklistRoute,
+  GuidesMovingToMontenegroFromUkUsEuRoute:
+    GuidesMovingToMontenegroFromUkUsEuRoute,
+  GuidesMovingToMontenegroWithFamilyAndPetsRoute:
+    GuidesMovingToMontenegroWithFamilyAndPetsRoute,
+  GuidesRentingApartmentMontenegroLongTermRoute:
+    GuidesRentingApartmentMontenegroLongTermRoute,
+  GuidesWhiteCardBijeliKartonRegistrationRoute:
+    GuidesWhiteCardBijeliKartonRegistrationRoute,
+  LocationsBarUlcinjRelocationRoute: LocationsBarUlcinjRelocationRoute,
+  LocationsBudvaRivieraRelocationRoute: LocationsBudvaRivieraRelocationRoute,
+  LocationsDanilovgradRelocationRoute: LocationsDanilovgradRelocationRoute,
+  LocationsKolasinRelocationRoute: LocationsKolasinRelocationRoute,
+  LocationsPodgoricaRelocationRoute: LocationsPodgoricaRelocationRoute,
+  LocationsTivatKotorBayRelocationRoute: LocationsTivatKotorBayRelocationRoute,
+  ResourcesMontenegroExpatGlossaryRoute: ResourcesMontenegroExpatGlossaryRoute,
+  ServicesPropertyWatchAndMaintenanceRoute:
+    ServicesPropertyWatchAndMaintenanceRoute,
   GuidesIndexRoute: GuidesIndexRoute,
+  LocationsIndexRoute: LocationsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

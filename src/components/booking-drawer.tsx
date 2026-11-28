@@ -45,15 +45,15 @@ export function ChecklistModal({ open, onOpenChange }: { open: boolean; onOpenCh
   return <Dialog open={open} onOpenChange={onOpenChange}><DialogContent className="checklist-dialog"><span className="eyebrow">A little preparation. A better arrival.</span><DialogTitle className="drawer-title">{`Your ${CHECKLIST_NAME}.`}</DialogTitle><DialogDescription className="drawer-description">The essentials to prepare before you land in Montenegro.</DialogDescription><ChecklistForm/></DialogContent></Dialog>;
 }
 
-export function BookingDrawer({ open, onOpenChange, pkg = 'beta' }: { open: boolean; onOpenChange: (open: boolean) => void; pkg?: typeof PACKAGES[number] }) {
-  const [step, setStep] = useState(1); const [hub, setHub] = useState<typeof HUBS[number]>(HUBS[0]); const [arrival, setArrival] = useState('');
+export function BookingDrawer({ open, onOpenChange, pkg = 'beta', initialHub }: { open: boolean; onOpenChange: (open: boolean) => void; pkg?: typeof PACKAGES[number]; initialHub?: typeof HUBS[number] }) {
+  const [step, setStep] = useState(1); const [hub, setHub] = useState<typeof HUBS[number]>(initialHub ?? HUBS[0]); const [arrival, setArrival] = useState('');
   const [budget, setBudget] = useState<typeof BUDGETS[number] | ''>(''); const [priority, setPriority] = useState<typeof PRIORITIES[number]>(PRIORITIES[0]);
   const [name, setName] = useState(''); const [email, setEmail] = useState(''); const [whatsapp, setWhatsapp] = useState('');
   const [date, setDate] = useState(''); const [time, setTime] = useState(''); const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false); const [error, setError] = useState(''); const [vaultOpen, setVaultOpen] = useState(false); const [localSaved, setLocalSaved] = useState(false);
   const [slots, setSlots] = useState<Array<{ call_date: string; call_time: string }>>(() => defaultSlots()); const [loadingSlots, setLoadingSlots] = useState(false);
   const availability = useServerFn(getAvailability); const book = useServerFn(submitLead); const reduced = useReducedMotion(); const days = nextDays();
-  useEffect(() => { if (!open) return; setStep(1); setDone(false); setArrival(''); setDate(''); setTime(''); setBudget(''); setVaultOpen(false); setLocalSaved(false); setError(''); setLoadingSlots(true); availability().then(setSlots).catch(() => setSlots(defaultSlots())).finally(() => setLoadingSlots(false)); }, [open, availability]);
+  useEffect(() => { if (!open) return; setStep(1); setHub(initialHub ?? HUBS[0]); setDone(false); setArrival(''); setDate(''); setTime(''); setBudget(''); setVaultOpen(false); setLocalSaved(false); setError(''); setLoadingSlots(true); availability().then(setSlots).catch(() => setSlots(defaultSlots())).finally(() => setLoadingSlots(false)); }, [open, availability, initialHub]);
   const underBudget = step === 2 && budget !== '' && !qualifies(budget);
   const titles = ['Where will your next chapter begin?', 'A home that fits your life.', 'Let’s put a time in the diary.', 'What matters most on day one?'];
   const message = `Hi Montenegro Landing Pad! I booked a 15-minute clarity call: ${niceDate(date)} at ${time} (Europe/Podgorica). Name: ${name}. Package: ${PACKAGE_LABELS[pkg]}. Arrival: ${niceDate(arrival)}. Hub: ${hub}. Budget: ${budget}. Priority: ${priority}. Email: ${email}. WhatsApp: ${whatsapp}.`;
