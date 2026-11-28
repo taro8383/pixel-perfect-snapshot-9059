@@ -8,7 +8,7 @@ import { BookingDrawer, ChecklistModal } from '@/components/booking-drawer';
 import { faqJsonLd, type GuideFaq } from '@/components/GuideLayout';
 import { HUBS, OFFER, type PACKAGES } from '@/lib/arrival';
 import { waLink } from '@/components/booking-drawer';
-import { CHECKLIST_NAME, FOUNDER_PHOTO_URL, SITE_URL } from '@/config/siteConfig';
+import { CHECKLIST_NAME, FOUNDER_PHOTO_URL, SITE_URL, publicUrl } from '@/config/siteConfig';
 import { BrandLogo } from '@/components/BrandLogo';
 
 export const Route = createFileRoute('/')({
@@ -148,13 +148,13 @@ const NAV_SECTIONS = [
 ];
 
 const HERO_SLIDES = [
-  { src: '/hero-tivat.jpg', label: 'Tivat, Bay of Kotor', alt: 'Sailboats and stone waterfront in Tivat on the Bay of Kotor' },
-  { src: '/hero-budva.jpg', label: 'Budva Riviera', alt: 'Adriatic coastline and old town streets on the Budva Riviera' },
-  { src: '/hero-kotor.jpg', label: 'Kotor, Bay of Kotor', alt: 'Stone alleys and terracotta roofs in Kotor old town' },
-  { src: '/hero-podgorica.jpg', label: 'Podgorica', alt: 'Cityscape and modern streets in Podgorica' },
-  { src: '/hero-danilovgrad.jpg', label: 'Danilovgrad', alt: 'Countryside and hills around Danilovgrad' },
-  { src: '/hero-kolasin.jpg', label: 'Kolašin mountains', alt: 'Mountain forests and peaks around Kolašin' },
-  { src: '/hero-bar.jpg', label: 'Bar and the coast', alt: 'Coastal landscape near Bar in Montenegro' },
+  { src: publicUrl('/hero-tivat.jpg'), label: 'Tivat, Bay of Kotor', alt: 'Sailboats and stone waterfront in Tivat on the Bay of Kotor' },
+  { src: publicUrl('/hero-budva.jpg'), label: 'Budva Riviera', alt: 'Adriatic coastline and old town streets on the Budva Riviera' },
+  { src: publicUrl('/hero-kotor.jpg'), label: 'Kotor, Bay of Kotor', alt: 'Stone alleys and terracotta roofs in Kotor old town' },
+  { src: publicUrl('/hero-podgorica.jpg'), label: 'Podgorica', alt: 'Cityscape and modern streets in Podgorica' },
+  { src: publicUrl('/hero-danilovgrad.jpg'), label: 'Danilovgrad', alt: 'Countryside and hills around Danilovgrad' },
+  { src: publicUrl('/hero-kolasin.jpg'), label: 'Kolašin mountains', alt: 'Mountain forests and peaks around Kolašin' },
+  { src: publicUrl('/hero-bar.jpg'), label: 'Bar and the coast', alt: 'Coastal landscape near Bar in Montenegro' },
 ];
 
 const TIMELINE = [
@@ -278,7 +278,7 @@ function Index() {
 
       <section className="founder-strip page-width" id="founder" data-nav-section="founder"><Reveal className="founder-inner">
         <figure className="founder-figure">
-          <img className="founder-portrait" src={FOUNDER_PHOTO_URL || '/profile.jpg'} alt="Montenegro Landing Pad founder"/>
+          <img className="founder-portrait" src={FOUNDER_PHOTO_URL || publicUrl('/profile.jpg')} alt="Montenegro Landing Pad founder"/>
           <figcaption className="founder-caption">Montenegro Landing Pad - Founder</figcaption>
         </figure>
         <div>
@@ -310,11 +310,11 @@ function Index() {
         <p className="voices-subhead">Don’t let the paperwork scare you off. Why did we fight through 29 months of red tape just to stay here? Because once you get past the front door, Montenegro gives you a life that’s almost impossible to buy anywhere else in Europe: morning coffee by the sea, snowy mountains less than an hour away, streets where your kids can walk safely after dark, and a pace of life that actually lets you breathe. The country isn’t the problem. Doing it without local connections is.</p>
       </Reveal>
         <Reveal className="uplift-photos">
-          <figure className="uplift-photo"><img src="/A1%20-%20Kotor%20Bay.jpg" alt="Kotor Bay on the Montenegrin coast"/><figcaption>Kotor Bay</figcaption></figure>
-          <figure className="uplift-photo"><img src="/A2%20-%20Sveti%20Stefan%20on%20the%20Adriatic%20Coast.jpg" alt="Sveti Stefan on the Adriatic coast"/><figcaption>Sveti Stefan, Adriatic coast</figcaption></figure>
+          <figure className="uplift-photo"><img src={publicUrl('/A1%20-%20Kotor%20Bay.jpg')} alt="Kotor Bay on the Montenegrin coast"/><figcaption>Kotor Bay</figcaption></figure>
+          <figure className="uplift-photo"><img src={publicUrl('/A2%20-%20Sveti%20Stefan%20on%20the%20Adriatic%20Coast.jpg')} alt="Sveti Stefan on the Adriatic coast"/><figcaption>Sveti Stefan, Adriatic coast</figcaption></figure>
         </Reveal>
         <Reveal className="voices-grid uplift-grid">{UPLIFT_VOICES.map(voice => <figure className="voice" key={voice.quote}><blockquote>{voice.quote}</blockquote><figcaption><a href={voice.url} target="_blank" rel="noopener noreferrer">Source ↗</a><span>{voice.source}</span></figcaption></figure>)}</Reveal>
-        <Reveal className="uplift-closing"><figure className="uplift-photo"><img src="/A3%20-%20Black%20Lake,%20Durmitor%20National%20Park.jpg" alt="Black Lake in Durmitor National Park"/><figcaption>Black Lake, Durmitor National Park</figcaption></figure></Reveal></div></section>
+        <Reveal className="uplift-closing"><figure className="uplift-photo"><img src={publicUrl('/A3%20-%20Black%20Lake,%20Durmitor%20National%20Park.jpg')} alt="Black Lake in Durmitor National Park"/><figcaption>Black Lake, Durmitor National Park</figcaption></figure></Reveal></div></section>
 
       <section className="value-band" id="value" data-nav-section="pricing"><div className="page-width value-stack">
         <Reveal className="section-intro"><span className="eyebrow">Everything between landing and living</span><h2 className="section-title">Not just an arrival.<br/>A proper beginning.</h2></Reveal>

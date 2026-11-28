@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://pixel-perfect-snapshot-9059.lovable.app/sitemap.xml
+Sitemap: https://taro8383.github.io/pixel-perfect-snapshot-9059/sitemap.xml

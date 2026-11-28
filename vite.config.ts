@@ -11,13 +11,23 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
   vite: {
-    // TODO: set to '/<repo-name>/' if not using a custom domain
-    base: '/',
+    // GitHub Pages project sites live under /<repo-name>/. The deploy workflow
+    // sets VITE_BASE_PATH; local builds and Lovable stay at '/'.
+    base: process.env["VITE_BASE_PATH"] || "/",
   },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // Lovable forces crawlLinks to false during its builds, so list every route explicitly.
+    pages: [
+      { path: '/' },
+      { path: '/guides' },
+      { path: '/guides/' },
+      { path: '/guides/montenegro-relocation-concierge-vs-law-firm' },
+      { path: '/guides/bank-account-and-residency-catch-22' },
+      { path: '/guides/montenegro-residency-routes-2026-2027' },
+    ],
     // Generate a real static HTML file for every route so search engines can crawl the site.
     prerender: {
       enabled: true,
