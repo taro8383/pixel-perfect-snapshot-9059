@@ -18,7 +18,7 @@ export const Route = createFileRoute('/locations/tivat-kotor-bay-relocation')({
       { property: 'og:description', content: 'Airport access, neighbourhoods, rents, and lease checks for Tivat and Kotor Bay.' },
       { property: 'og:type', content: 'article' },
       { property: 'og:url', content: `${SITE_URL}/locations/tivat-kotor-bay-relocation` },
-      { property: 'og:image', content: ogImageUrl('/hero-kotor.jpg') },
+      { property: 'og:image', content: ogImageUrl('/KOTOR.png') },
     ],
     links: [{ rel: 'canonical', href: `${SITE_URL}/locations/tivat-kotor-bay-relocation` }],
     scripts: [{ type: 'application/ld+json', children: faqJsonLd(FAQS) }],
@@ -34,7 +34,7 @@ function TivatKotorGuide() {
       title="Moving to Tivat and Kotor Bay"
       summary="Tivat and Kotor Bay suit newcomers who want the coast, an international airport, and a established expat network. Tivat Airport is 10 to 25 minutes away, while Podgorica Airport takes 90 to 120 minutes. Indicative rents run €400 to €650 for a one-bedroom and €600 to €900 for a two-bedroom, with marina addresses higher. The trade-offs are winter humidity, tight parking, and fiber that needs checking in older stone buildings."
       faqs={FAQS}
-      heroImage={{ src: publicUrl('/hero-kotor.jpg'), alt: 'Stone waterfront and sailboats in Tivat on the Bay of Kotor', caption: 'Tivat and the Bay of Kotor in Montenegro' }}
+      heroImage={{ src: publicUrl('/KOTOR.png'), alt: 'Stone waterfront houses and a boat on the Bay of Kotor', caption: 'The Bay of Kotor in Montenegro' }}
       bookingHub="Tivat & Kotor Bay"
       sectionHref="/locations"
       sectionLabel="Locations"

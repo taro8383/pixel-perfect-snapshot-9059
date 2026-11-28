@@ -19,9 +19,17 @@ export default defineConfig({
     // module graph, so keep those directories out of the dev watcher.
     server: {
       watch: {
+        // Polling is expensive on this project; the platform watcher is enough.
+        usePolling: false,
         ignored: [
+          '**/node_modules/**',
+          '**/.git/**',
           '**/dist/**',
           '**/docs/**',
+          '**/build/**',
+          '**/.next/**',
+          '**/coverage/**',
+          '**/.opencode/**',
           '**/.output/**',
           '**/.nitro/**',
           '**/.tanstack/**',

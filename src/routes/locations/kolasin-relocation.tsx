@@ -18,7 +18,7 @@ export const Route = createFileRoute('/locations/kolasin-relocation')({
       { property: 'og:description', content: 'Mountain rents, winter heating checks, road access, and fiber for a northern base.' },
       { property: 'og:type', content: 'article' },
       { property: 'og:url', content: `${SITE_URL}/locations/kolasin-relocation` },
-      { property: 'og:image', content: ogImageUrl('/A3%20-%20Black%20Lake,%20Durmitor%20National%20Park.jpg') },
+      { property: 'og:image', content: ogImageUrl('/KOLASIN.png') },
     ],
     links: [{ rel: 'canonical', href: `${SITE_URL}/locations/kolasin-relocation` }],
     scripts: [{ type: 'application/ld+json', children: faqJsonLd(FAQS) }],
@@ -34,7 +34,7 @@ function KolasinGuide() {
       title="Moving to Kolašin"
       summary="Kolašin suits remote workers and nature lovers who want mountain trails, clean air, and low rents. Podgorica Airport is roughly 65 minutes away via the highway, while Tivat Airport takes 120 to 150 minutes. Indicative rents are €250 to €400 for a one-bedroom and €400 to €650 for a two-bedroom. The critical checks are insulation, heating capacity, snow-ready road access, and year-round fiber."
       faqs={FAQS}
-      heroImage={{ src: publicUrl('/A3%20-%20Black%20Lake,%20Durmitor%20National%20Park.jpg'), alt: 'Black Lake in Durmitor National Park in northern Montenegro', caption: 'Durmitor National Park in northern Montenegro' }}
+      heroImage={{ src: publicUrl('/KOLASIN.png'), alt: 'Snow covered peaks above the clouds in the Montenegrin mountains', caption: 'Mountain country near Kolašin' }}
       bookingHub="Kolašin & Danilovgrad"
       sectionHref="/locations"
       sectionLabel="Locations"

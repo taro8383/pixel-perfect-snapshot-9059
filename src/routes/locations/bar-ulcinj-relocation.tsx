@@ -18,7 +18,7 @@ export const Route = createFileRoute('/locations/bar-ulcinj-relocation')({
       { property: 'og:description', content: 'Affordable coastal rents, port and rail access, and hillside utility checks in Bar and Ulcinj.' },
       { property: 'og:type', content: 'article' },
       { property: 'og:url', content: `${SITE_URL}/locations/bar-ulcinj-relocation` },
-      { property: 'og:image', content: ogImageUrl('/hero-bar.jpg') },
+      { property: 'og:image', content: ogImageUrl('/ULCINJ.png') },
     ],
     links: [{ rel: 'canonical', href: `${SITE_URL}/locations/bar-ulcinj-relocation` }],
     scripts: [{ type: 'application/ld+json', children: faqJsonLd(FAQS) }],
@@ -34,7 +34,7 @@ function BarUlcinjGuide() {
       title="Moving to Bar and Ulcinj"
       summary="Bar and Ulcinj deliver flat, walkable coastal living at roughly 25 to 30 percent below Budva. Podgorica Airport is 45 to 60 minutes away through the Sozina tunnel, and Tivat Airport takes 60 to 90 minutes. Indicative rents are €300 to €500 for a one-bedroom and €450 to €750 for a two-bedroom. Bar stays active year-round because of its port and rail link, while hillside homes need careful water and power checks."
       faqs={FAQS}
-      heroImage={{ src: publicUrl('/hero-bar.jpg'), alt: 'Coastal landscape near Bar in Montenegro', caption: 'The Adriatic coast near Bar, Montenegro' }}
+      heroImage={{ src: publicUrl('/ULCINJ.png'), alt: 'Stone old town and marina at Ulcinj on the Adriatic coast', caption: 'The old town of Ulcinj' }}
       bookingHub="Bar & Coast"
       sectionHref="/locations"
       sectionLabel="Locations"

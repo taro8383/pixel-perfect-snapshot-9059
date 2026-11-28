@@ -18,7 +18,7 @@ export const Route = createFileRoute('/about/our-29-month-montenegro-story')({
       { property: 'og:description', content: 'The true story behind a fixed-price, conflict-free arrival partner in Montenegro.' },
       { property: 'og:type', content: 'article' },
       { property: 'og:url', content: `${SITE_URL}/about/our-29-month-montenegro-story` },
-      { property: 'og:image', content: ogImageUrl('/profile.jpg') },
+      { property: 'og:image', content: ogImageUrl('/OURSTORY.png') },
     ],
     links: [{ rel: 'canonical', href: `${SITE_URL}/about/our-29-month-montenegro-story` }],
     scripts: [{ type: 'application/ld+json', children: faqJsonLd(FAQS) }],
@@ -34,7 +34,7 @@ function OurStory() {
       title="Our 29-month Montenegro story"
       summary="We arrived in Montenegro in December 2023 believing the move would be easy. It took until May 2026, three cities, 21 professionals, and well over €10,000 to reach our little piece of paradise with three cars, three dogs, and our own organic permaculture farm. We built Montenegro Landing Pad so you do not have to repeat that expensive learning curve."
       faqs={FAQS}
-      heroImage={{ src: publicUrl('/profile.jpg'), alt: 'Montenegro Landing Pad founder in Montenegro', caption: 'Our beginning in Montenegro' }}
+      heroImage={{ src: publicUrl('/OURSTORY.png'), alt: 'Green valley and mountain peaks under low clouds in Montenegro', caption: 'The Montenegro landscape where our story began' }}
       bookingDrawer
     >
       <section>

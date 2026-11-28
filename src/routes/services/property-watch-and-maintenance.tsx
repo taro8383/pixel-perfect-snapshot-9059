@@ -20,7 +20,7 @@ export const Route = createFileRoute('/services/property-watch-and-maintenance')
       { property: 'og:description', content: 'Monthly inspections and vetted repair coordination for second-home owners and travelling expats.' },
       { property: 'og:type', content: 'website' },
       { property: 'og:url', content: `${SITE_URL}/services/property-watch-and-maintenance` },
-      { property: 'og:image', content: ogImageUrl('/A2%20-%20Sveti%20Stefan%20on%20the%20Adriatic%20Coast.jpg') },
+      { property: 'og:image', content: ogImageUrl('/MAINTENANCE.png') },
     ],
     links: [{ rel: 'canonical', href: `${SITE_URL}/services/property-watch-and-maintenance` }],
     scripts: [{ type: 'application/ld+json', children: faqJsonLd(FAQS) }],
@@ -36,7 +36,7 @@ function PropertyWatch() {
       title="Property Watch and home maintenance"
       summary="Montenegro Property Watch looks after homes while you are away. Subscriptions from €59 to €149 per month cover scheduled inspections, humidity and winter freeze checks, utility and mail monitoring, and timestamped photo reports. Per-job repair coordination from €39 to €99 dispatches our 20+ vetted local tradespeople with bilingual translation and zero hidden markups."
       faqs={FAQS}
-      heroImage={{ src: publicUrl('/A2%20-%20Sveti%20Stefan%20on%20the%20Adriatic%20Coast.jpg'), alt: 'Stone coastal architecture at Sveti Stefan on the Adriatic coast', caption: 'Coastal stone architecture in Montenegro' }}
+      heroImage={{ src: publicUrl('/MAINTENANCE.png'), alt: 'Domestic cold water pipes and fittings inside a building', caption: 'Checking the details that keep a home running' }}
       bookingDrawer
       bottomCta={
         <div className="guide-cta-band">

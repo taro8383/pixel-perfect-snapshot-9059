@@ -1,0 +1,69 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Keep background indexing off generated and VCS directories so file
+  // watching does not spike CPU/RAM during long sessions.
+  "watcher": {
+    "ignore": [
+      "**/node_modules/**",
+      "**/.git/**",
+      "**/dist/**",
+      "**/docs/**",
+      "**/build/**",
+      "**/.next/**",
+      "**/coverage/**",
+      "**/.opencode/**",
+      "**/.output/**",
+      "**/.nitro/**",
+      "**/.tanstack/**",
+      "**/.wrangler/**",
+    ],
+  },
+
+  // Git is the source of truth for history, so filesystem snapshots are redundant.
+  "snapshots": false,
+
+  // Prettier is a project devDependency, so the built-in formatter runs locally.
+  // .prettierrc uses double quotes, so the first edit to a single-quoted file
+  // will normalize that file's quotes.
+  "formatter": {
+    "prettier": {},
+  },
+
+  // Keep screenshots from returning oversized images into model context.
+  "media": {
+    "image": {
+      "auto_resize": true,
+      "max_width": 2000,
+      "max_height": 2000,
+      "max_base64_bytes": 5242880,
+    },
+  },
+
+  // Heavy work and debugging use the high-effort free tier. Routine work stays fast.
+  "agents": {
+    "plan": { "model": "opencode/seaglass-alpha-free#max" },
+    "general": { "model": "opencode/seaglass-alpha-free#max" },
+    "explore": { "model": "opencode/hy4-flash-free" },
+    "quick": {
+      "description": "Fast routine edits, file searches, and commit summaries",
+      "mode": "subagent",
+      "model": "opencode/hy4-flash-free",
+    },
+  },
+
+  // Ordered rules: last match wins. The default policy already allows most actions.
+  "permissions": [
+    // Code Mode keeps MCP and built-in tool schemas out of every prompt.
+    { "action": "execute", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "npm test *", "effect": "allow" },
+    { "action": "shell", "resource": "npm run lint *", "effect": "allow" },
+    { "action": "shell", "resource": "npx tsc --noEmit *", "effect": "allow" },
+    { "action": "shell", "resource": "git push --force*", "effect": "deny" },
+    { "action": "shell", "resource": "git reset --hard*", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf*", "effect": "deny" },
+  ],
+}

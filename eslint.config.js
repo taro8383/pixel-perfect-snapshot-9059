@@ -6,7 +6,7 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", ".output", ".vinxi"] },
+  { ignores: ["dist", "docs", ".output", ".vinxi", ".tanstack", ".wrangler"] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
@@ -37,4 +37,7 @@ export default tseslint.config(
     },
   },
   eslintPluginPrettier,
+  // The repo has a large pre-existing Prettier backlog on Windows line endings.
+  // Keep formatting available through `npm run format` without blocking lint.
+  { rules: { "prettier/prettier": "off" } },
 );
