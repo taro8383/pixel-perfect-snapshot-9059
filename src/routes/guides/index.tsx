@@ -135,7 +135,7 @@ function GuidesIndex() {
               <Link key={guide.href} to={guide.href}>
                 <h3>{guide.title}</h3>
                 <p>{guide.description}</p>
-                <span>Read the guide <ArrowRight size={13}/></span>
+                <span className="whitespace-nowrap inline-flex items-center gap-1.5">Read the guide <ArrowRight size={13}/></span>
               </Link>
             ))}
           </div>
@@ -144,15 +144,15 @@ function GuidesIndex() {
       <section className="guide-category">
         <h2>Compare places first</h2>
         <div className="guide-internal-links">
-          <Link to="/locations"><h3>Location guides for six Montenegrin hubs</h3><p>Rent ranges, airport times, and the local checks that matter before you commit.</p><span>Browse locations <ArrowRight size={13}/></span></Link>
+          <Link to="/locations"><h3>Location guides for six Montenegrin hubs</h3><p>Rent ranges, airport times, and the local checks that matter before you commit.</p><span className="whitespace-nowrap inline-flex items-center gap-1.5">Browse locations <ArrowRight size={13}/></span></Link>
         </div>
       </section>
       <section className="guide-category">
         <h2>More from Landing Pad</h2>
         <div className="guide-internal-links">
-          <Link to="/services/property-watch-and-maintenance"><h3>Property Watch and home maintenance</h3><p>Monthly inspections, photo reports, and vetted repair coordination for owners who travel.</p><span>View the service <ArrowRight size={13}/></span></Link>
-          <Link to="/about/our-29-month-montenegro-story"><h3>Our 29-month Montenegro story</h3><p>Why we built a fixed-price, conflict-free arrival partner after a costly move of our own.</p><span>Read our story <ArrowRight size={13}/></span></Link>
-          <Link to="/resources/montenegro-expat-glossary"><h3>Montenegro expat glossary</h3><p>Plain-English definitions for boravak, MUP, Bijeli Karton, and the other terms you will hear.</p><span>Open the glossary <ArrowRight size={13}/></span></Link>
+          <Link to="/services/property-watch-and-maintenance"><h3>Property Watch and home maintenance</h3><p>Monthly inspections, photo reports, and vetted repair coordination for owners who travel.</p><span className="whitespace-nowrap inline-flex items-center gap-1.5">View the service <ArrowRight size={13}/></span></Link>
+          <Link to="/about/our-29-month-montenegro-story"><h3>Our 29-month Montenegro story</h3><p>Why we built a fixed-price, conflict-free arrival partner after a costly move of our own.</p><span className="whitespace-nowrap inline-flex items-center gap-1.5">Read our story <ArrowRight size={13}/></span></Link>
+          <Link to="/resources/montenegro-expat-glossary"><h3>Montenegro expat glossary</h3><p>Plain-English definitions for boravak, MUP, Bijeli Karton, and the other terms you will hear.</p><span className="whitespace-nowrap inline-flex items-center gap-1.5">Open the glossary <ArrowRight size={13}/></span></Link>
         </div>
       </section>
     </GuideLayout>

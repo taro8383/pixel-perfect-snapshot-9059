@@ -4,10 +4,9 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Check, Home, MapPin, Plane, ShieldCheck, Wifi } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { BookingDrawer, ChecklistModal } from '@/components/booking-drawer';
+import { useSiteChrome } from '@/components/SiteChrome';
 import { faqJsonLd, type GuideFaq } from '@/components/GuideLayout';
 import { HUBS, OFFER, type PACKAGES } from '@/lib/arrival';
-import { waLink } from '@/components/booking-drawer';
 import { CHECKLIST_NAME, FOUNDER_PHOTO_URL, SITE_URL, publicUrl } from '@/config/siteConfig';
 import { BrandLogo } from '@/components/BrandLogo';
 
@@ -175,19 +174,15 @@ const TIMELINE = [
 ];
 
 function Index() {
-  const [booking, setBooking] = useState(false);
-  const [checklist, setChecklist] = useState(false);
+  const { openBooking, openChecklist } = useSiteChrome();
   const [city, setCity] = useState(0);
   const [slide, setSlide] = useState(0);
   const [voiceTab, setVoiceTab] = useState(0);
   const [briefTab, setBriefTab] = useState(0);
-  const [activeSection, setActiveSection] = useState('');
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [bookPkg, setBookPkg] = useState<typeof PACKAGES[number]>('beta');
   const reduced = useReducedMotion();
   const context = CITY_DATA[city] ?? CITY_DATA[0];
   const activeSlide = HERO_SLIDES[slide] ?? HERO_SLIDES[0]!;
-  const cta = (pkg: typeof PACKAGES[number] = 'beta') => { setBookPkg(pkg); setBooking(true); };
+  const cta = (pkg: typeof PACKAGES[number] = 'beta') => openBooking(undefined, pkg);
   useEffect(() => {
     const timer = window.setTimeout(() => setSlide(current => (current + 1) % HERO_SLIDES.length), 5000);
     return () => window.clearTimeout(timer);
@@ -195,45 +190,11 @@ function Index() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.get('booking')) setBooking(true);
-    if (params.get('checklist')) setChecklist(true);
-  }, []);
-
-  useEffect(() => {
-    const targets = [...document.querySelectorAll<HTMLElement>('[data-nav-section]')];
-    const update = () => {
-      const marker = 140;
-      let current = '';
-      for (const element of targets) {
-        const rect = element.getBoundingClientRect();
-        if (rect.top <= marker && rect.bottom > marker) { current = element.dataset['navSection'] ?? ''; break; }
-      }
-      setActiveSection(current);
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
-  }, []);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false); };
-    window.addEventListener('keydown', close);
-    return () => window.removeEventListener('keydown', close);
-  }, [menuOpen]);
+    if (params.get('booking')) openBooking();
+    if (params.get('checklist')) openChecklist();
+  }, [openBooking, openChecklist]);
 
   return <>
-    <header className="site-header"><div className="page-width header-inner">
-      <Wordmark/>
-      <nav className="section-nav" aria-label="Page sections"><Link to="/guides" className="section-nav-link">Guides</Link><Link to="/locations" className="section-nav-link">Locations</Link>{NAV_SECTIONS.map(section => <a key={section.id} href={`#${section.id}`} className={`section-nav-link ${activeSection === section.id ? 'is-active' : ''}`} aria-current={activeSection === section.id ? 'true' : undefined}>{section.label}</a>)}</nav>
-      <div className="header-right"><Button variant="editorial" className="header-cta" onClick={() => cta()}>Check arrival availability <ArrowUpRight strokeWidth={1.5}/></Button><span className="cap-status"><span className="status-dot"/>2 arrivals/week cap</span></div>
-      <div className="mobile-nav">
-        <button type="button" className="mobile-nav-trigger" aria-expanded={menuOpen} aria-controls="mobile-section-nav" onClick={() => setMenuOpen(!menuOpen)}>Sections <span>{menuOpen ? '−' : '+'}</span></button>
-        {menuOpen && <nav id="mobile-section-nav" className="mobile-nav-panel" aria-label="Page sections"><Link to="/guides" onClick={() => setMenuOpen(false)}>Guides</Link><Link to="/locations" onClick={() => setMenuOpen(false)}>Locations</Link><button type="button" className="mobile-nav-cta" onClick={() => { setMenuOpen(false); cta(); }}>Check arrival availability ↗</button>{NAV_SECTIONS.map(section => <a key={section.id} href={`#${section.id}`} className={activeSection === section.id ? 'is-active' : ''} aria-current={activeSection === section.id ? 'true' : undefined} onClick={() => setMenuOpen(false)}>{section.label}</a>)}</nav>}
-      </div>
-    </div></header>
-
     <main>
       <section className="hero page-width">
         <div className="hero-layout">
@@ -242,7 +203,7 @@ function Index() {
             <p className="hero-lede">Skip the WhatsApp ghosting, summer-eviction lease traps, and MUP confusion. We handle your airport pickup, 5+ verified apartment viewings in 72 hours, and warm handoffs to vetted Montenegrin lawyers and trusted local tradespeople.</p>
             <Button variant="editorial" className="hero-cta" onClick={() => cta()}>Claim your Founding Beta spot, €599 ↗</Button>
             <p className="hero-fineprint">Normally €1,490 · 3 of 5 beta spots left for Nov/Dec</p>
-            <button type="button" className="text-link" onClick={() => setChecklist(true)}>{`Download your ${CHECKLIST_NAME} →`}</button>
+            <button type="button" className="text-link" onClick={openChecklist}>{`Download your ${CHECKLIST_NAME} →`}</button>
           </Reveal>
           <Reveal className="hero-visual">
             <div className="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Montenegro hubs" tabIndex={0} onKeyDown={event => { if (event.key === 'ArrowLeft') setSlide((slide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length); if (event.key === 'ArrowRight') setSlide((slide + 1) % HERO_SLIDES.length); }}>
@@ -379,11 +340,7 @@ function Index() {
         <span className="eyebrow">A few things, clearly answered</span><h2 className="section-title">Before you<br/>make the move.</h2><p className="section-note">A clear plan starts with clear expectations.</p>
       </Reveal><Reveal><Accordion type="single" collapsible>{FAQS.map(([question, answer], i) => <AccordionItem key={question} value={`faq-${i}`}><AccordionTrigger className="faq-question">{question}</AccordionTrigger><AccordionContent className="faq-answer">{answer}</AccordionContent></AccordionItem>)}</Accordion></Reveal></section>
 
-      <section className="page-width hvco-wrap" id="checklist"><Reveal className="hvco"><div><h2 className="hvco-title">Not landing for 60+ days?</h2><p className="hvco-copy">{`Grab our ${CHECKLIST_NAME}: avoid the €600 White Card border fine, bank Catch-22, and June 1st lease trap.`}</p></div><Button variant="editorial" className="header-cta hvco-cta" onClick={() => setChecklist(true)}>Send me the free checklist →</Button></Reveal></section>
+      <section className="page-width hvco-wrap" id="checklist"><Reveal className="hvco"><div><h2 className="hvco-title">Not landing for 60+ days?</h2><p className="hvco-copy">{`Grab our ${CHECKLIST_NAME}: avoid the €600 White Card border fine, bank Catch-22, and June 1st lease trap.`}</p></div><Button variant="editorial" className="header-cta hvco-cta" onClick={openChecklist}>Send me the free checklist →</Button></Reveal></section>
     </main>
-
-    <footer className="footer"><div className="page-width"><div className="footer-top"><Wordmark/><Button variant="editorial" className="header-cta" onClick={() => cta()}>Your next chapter starts here <ArrowUpRight/></Button></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Montenegro Landing Pad. A softer landing, nationwide.</span><div className="footer-links"><Link to="/guides">Guides</Link><Link to="/locations">Locations</Link><Link to="/services/property-watch-and-maintenance">Property Watch</Link><Link to="/about/our-29-month-montenegro-story">Our story</Link><Link to="/resources/montenegro-expat-glossary">Glossary</Link><a href={waLink("Hi, I'm planning a move to Montenegro and have a question about the Landing Pad.")} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight className="inline" size={10}/></a><span>Tivat · Kotor · Budva · Podgorica · Danilovgrad · Kolašin · Bar (and surrounding areas)</span></div></div></div></footer>
-    <BookingDrawer key={bookPkg} pkg={bookPkg} open={booking} onOpenChange={setBooking}/>
-    <ChecklistModal open={checklist} onOpenChange={setChecklist}/>
   </>;
 }

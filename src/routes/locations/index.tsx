@@ -104,8 +104,9 @@ function LocationsIndex() {
         <div className="guide-internal-links">
           {LOCATIONS.map(location => (
             <Link key={location.href} to={location.href}>
-              <h3>{location.title} <ArrowRight size={13}/></h3>
+              <h3>{location.title}</h3>
               <p>{location.description}</p>
+              <span className="whitespace-nowrap inline-flex items-center gap-1.5">Read the guide <ArrowRight size={13}/></span>
             </Link>
           ))}
         </div>
