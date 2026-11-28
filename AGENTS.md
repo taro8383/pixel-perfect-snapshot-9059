@@ -33,3 +33,8 @@ use the editor.
 - Offer rules (prices, budget threshold, guarantee numbers) live in `src/lib/arrival.ts` and are covered by `src/test/arrival.test.ts`; why: one source for copy, validation and tests.
 - Bookings go through the `reserve_arrival_booking` database function, which consumes an owner-opened `call_slots` row; why: prevents double-booking and only offers times the owner opened.
 - Owner admin access is granted by a trigger on verified email into `user_roles`; why: roles must never come from client data.
+- Stop `npm run dev` before running `npm run build`; why: builds rewrite `docs/` and `.output/`, and a watching dev server reloads every generated file, which can grow the Node process to several GB.
+- Use `npm run preview` to inspect built output instead of leaving the dev server running; why: preview serves static files without a file watcher or SSR module graph.
+- Restart the dev server after long edit or build sessions; why: Vite and TanStack Start retain transformed modules and do not reliably return freed heap to the OS.
+- Keep generated directories excluded from the Vite dev watcher in `vite.config.ts`; why: prevents build output from triggering full reload storms.
+- `NODE_OPTIONS=--max-old-space-size=2048` is set at the user level; why: it caps runaway Node heap growth. An out-of-memory crash means the cap worked, so restart cleanly instead of raising the limit.
