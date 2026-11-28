@@ -162,6 +162,8 @@ section[id] { scroll-margin-top: 104px; }
 .pricing-band { background: var(--surface); padding-block: 96px; }
 .pricing-wrap { max-width: 896px; }
 .who-not-note { margin-bottom: 40px; }
+.pricing-transparency { border-block: 1px solid var(--hairline); padding: 16px 0; margin: 0 0 32px; text-align: center; }
+.pricing-transparency p { font-size: 14px; line-height: 1.7; color: var(--body); max-width: 58ch; margin: 0 auto; }
 .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: stretch; }
 .price-box { background: var(--background); border: 1px solid var(--hairline); padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
 .price-top { display: flex; gap: 12px 20px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
@@ -177,6 +179,7 @@ section[id] { scroll-margin-top: 104px; }
 .price-cta { margin-top: auto; width: 100%; height: 48px; justify-content: space-between; font-size: 12px; }
 .guarantee { max-width: 672px; margin: 72px auto 0; text-align: center; }
 .guarantee svg { display: block; margin: 0 auto 14px; color: var(--primary); }
+.guarantee-lead { font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--ink); max-width: 58ch; margin: 0 auto 14px; }
 .guarantee h3 { font-size: 14px; line-height: 1.6; margin: 0 0 10px; }
 .guarantee p { margin: 0 auto; font-size: 17px; line-height: 1.68; max-width: 58ch; }
 .ps-note { font-size: 15px; line-height: 1.7; color: var(--body); text-align: center; max-width: 42rem; margin: 24px auto 0; }
@@ -189,7 +192,7 @@ section[id] { scroll-margin-top: 104px; }
 .founder-portrait { width: 112px; aspect-ratio: 4 / 5; height: auto; display: block; border: 1px solid var(--hairline); border-radius: 2px; object-fit: cover; background: var(--surface); }
 .founder-caption { display: block; margin-top: 9px; font-size: 9px; line-height: 1.5; color: var(--meta); }
 .founder-name { font-size: clamp(1.75rem, 2.6vw, 2.5rem); max-width: 30ch; margin: 10px 0 24px; }
-.founder-note { font-family: var(--font-sans); font-size: 17px; line-height: 1.7; color: var(--body); max-width: 60ch; margin: 0; }
+.founder-note { font-family: var(--font-sans); font-size: 17px; line-height: 1.68; color: var(--body); max-width: 60ch; margin: 0; }
 .founder-note + .founder-note { margin-top: 16px; }
 .founder-note a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
 .voices { padding-block: 96px; border-top: 1px solid var(--hairline); }
@@ -221,6 +224,16 @@ section[id] { scroll-margin-top: 104px; }
 .faq-question::after { content: '+'; font-family: var(--font-sans); font-size: 20px; font-weight: 400; line-height: 1; color: var(--primary); margin-left: auto; }
 .faq-question[data-state='open']::after { content: '–'; }
 .faq-answer { font-size: 17px; line-height: 1.68; color: var(--body); max-width: 58ch; padding-bottom: 24px; }
+.brief { padding-block: 96px; border-top: 1px solid var(--hairline); }
+.brief-subtitle { font-size: 17px; line-height: 1.68; color: var(--body); max-width: 58ch; margin: 0 0 40px; }
+.brief-tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--hairline); padding-bottom: 20px; }
+.brief-tab { height: 36px; padding-inline: 16px; border-radius: 20px; font-size: 11px; }
+.brief-panel { border-top: 1px solid var(--hairline); padding-top: 24px; margin-top: 24px; }
+.brief-lead { font-size: 15px; line-height: 1.7; color: var(--ink); max-width: 58ch; margin: 0 0 14px; }
+.brief-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; max-width: 58ch; }
+.brief-list li { position: relative; padding-left: 18px; font-size: 14px; line-height: 1.7; color: var(--body); }
+.brief-list li::before { content: ''; position: absolute; left: 0; top: .7em; width: 6px; height: 1px; background: var(--primary); }
+.brief-note { font-size: 13px; line-height: 1.7; color: var(--meta); max-width: 58ch; margin: 16px 0 0; }
 .hvco-wrap { padding-bottom: 96px; }
 .hvco { display: flex; justify-content: space-between; align-items: center; gap: 40px; background: var(--ink); border: 1px solid var(--ink); padding: 56px 48px; }
 .hvco-title { margin: 0 0 12px; color: var(--background); }
@@ -340,6 +353,9 @@ section[id] { scroll-margin-top: 104px; }
   .founder-strip { padding-top: 72px; padding-bottom: 40px; }
   .voices { padding-block: 72px; }
   .uplift { padding-block: 72px; }
+  .brief { padding-block: 72px; }
+  .brief-tabs { gap: 6px; }
+  .brief-tab { font-size: 10px; padding-inline: 12px; }
   .voices-grid { grid-template-columns: 1fr; }
   .voices-subhead { margin-bottom: 40px; }
   .faq-layout { padding-top: 40px; padding-bottom: 72px; }

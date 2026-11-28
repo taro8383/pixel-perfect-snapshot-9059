@@ -7,7 +7,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { BookingDrawer, ChecklistModal } from '@/components/booking-drawer';
 import { HUBS, OFFER, type PACKAGES } from '@/lib/arrival';
 import { waLink } from '@/components/booking-drawer';
-import { FOUNDER_PHOTO_URL } from '@/config/siteConfig';
+import { CHECKLIST_NAME, FOUNDER_PHOTO_URL } from '@/config/siteConfig';
 import { BrandLogo } from '@/components/BrandLogo';
 
 export const Route = createFileRoute('/')({
@@ -64,8 +64,11 @@ const VALUES = [
 const FAQS = [
   ['Do you guarantee residency or bank accounts?', 'No. Decisions belong to the authorities and banks. We coordinate your document sequence and introduce vetted licensed lawyers and accountants. Our guarantee covers verified viewings and errors caused by an incomplete checklist, not legal or bank approval.'],
   ['How do third-party costs work?', 'Your concierge fee covers coordination. Rent, deposits, hotels, SIM plans, licensed lawyer fees and other provider charges are paid directly to the providers. We are a practical settling-in coordinator, not a law firm or real-estate agency.'],
-  ['Why the €599 founding beta?', 'The first 5 clients receive the founding beta price of €599, normally €1,490, in exchange for honest feedback. We take on a maximum of 2 arrivals per week to give each move our full attention.'],
+  ['Why the €599 founding beta?', `The first 5 clients receive the founding beta price of €599, normally €1,490, in exchange for honest feedback. We take on a maximum of 2 arrivals per week to give each move our full attention. Unlike relocation agencies that hide fees behind 'custom quotes,' our Founding Beta is fixed at €599 (or €199 deposit today + €400 only after you walk 5+ verified apartments).`],
   ['Which cities do you cover?', 'We cover Montenegro nationwide: Tivat · Kotor · Budva · Podgorica · Danilovgrad · Kolašin · Bar (and surrounding areas). Your plan is tailored to your arrival airport and chosen hub.'],
+  ['How does the €199 deposit and pre-arrival process work before I land?', 'Once you book and place the €199 deposit, we run your pre-arrival document audit immediately and begin pre-screening verified 12-month apartments 7–10 days before your flight. The remaining €400 balance is due only after you land and walk through at least 5 verified apartments in 72 hours.'],
+  ['What happens if none of the first 5 apartments fit?', 'We refine your criteria immediately and run a second 48-hour viewing sprint at no extra charge. If we fail to get you inside 5 verified, non-scam listings matching your agreed brief within 72 hours of kickoff, our guarantee refunds 100% of your fee plus up to €300 toward extra bridge accommodation.'],
+  ['Why hire you instead of a traditional real-estate agent or law firm?', `Traditional agents earn commissions from landlords, and law firms stop at paperwork. Because we have no physical storefront overhead and take zero landlord or contractor kickbacks, 100% of our loyalty sits with you, bridging the gap from airport touchdown to working fiber internet and vetted tradespeople. Lawyers file your MUP papers. We actually pick you up at Tivat or Podgorica, verify your White Card, walk 5+ apartments with you to stop June 1st eviction traps, set up fiber internet, and hand you 20+ vetted local tradespeople.`],
 ];
 
 const UPLIFT_VOICES = [
@@ -77,12 +80,55 @@ const UPLIFT_VOICES = [
   { quote: `We are a very small country, so you will enjoy the easy rides from mountains to the sea!`, source: 'Reddit (r/montenegro)', url: 'https://www.reddit.com/r/montenegro/comments/1m2p98k/considering_moving_to_montenegro/' },
 ];
 
+const BRIEF_TABS = [
+  {
+    label: 'Residency Routes (2026)',
+    lead: 'Four primary temporary residency pathways:',
+    bullets: [
+      'Company or DOO formation',
+      'Property ownership with at least €150,000 tax-assessed residential value',
+      'Local employment',
+      'Family reunification',
+    ],
+    note: 'Typical MUP processing takes 30–40 days, with mandatory annual renewals. EU, UK, US, CA, AU and CH citizens have a 90/180-day visa-free entry limit.',
+  },
+  {
+    label: 'Banking & SEPA (2026)',
+    lead: 'Montenegro became operationally SEPA-compliant in October 2025, dramatically lowering Euro transfer fees.',
+    bullets: [
+      'Major banks (CKB, NLB, Erste, Hipotekarna and Addiko) typically require a residence permit for resident accounts.',
+      'Strict source-of-funds compliance checks apply.',
+      'From May 2026, property deals of €10,000 or more must pass through a Montenegrin bank account.',
+    ],
+  },
+  {
+    label: 'Apostilles & Lease Rules',
+    lead: 'Prepare these before you fly:',
+    bullets: [
+      'A recent criminal record certificate, less than 6 months old',
+      'Marriage and birth certificates properly apostilled',
+      'Court-appointed Montenegrin or Serbian translations completed locally',
+      '24-hour Bijeli Karton (White Card) registration, roughly €1 per night, with a €60–€600 border exit fine',
+      'Landlords must agree to sign and notarize a 12-month lease for MUP',
+    ],
+  },
+  {
+    label: 'Our Boundary vs. Lawyers',
+    lead: 'A clear two-layer handoff:',
+    bullets: [
+      'Montenegro Landing Pad handles pre-arrival document readiness, airport pickup, bridge hotel, the 72-hour apartment sprint, White Card checks, SIM and fiber setup, and 20+ vetted tradespeople.',
+      'Licensed independent Montenegrin attorneys and accountants handle MUP legal filings, tax structuring, and notarized contract drafting.',
+    ],
+  },
+];
+
 const NAV_SECTIONS = [
   { id: 'arrival', label: 'How it works' },
   { id: 'reality', label: 'The reality' },
   { id: 'hubs', label: 'Hub map' },
   { id: 'founder', label: 'Our story' },
   { id: 'voices', label: 'Real voices' },
+  { id: 'brief', label: 'The brief' },
   { id: 'pricing', label: 'Pricing' },
 ];
 
@@ -108,6 +154,7 @@ function Index() {
   const [city, setCity] = useState(0);
   const [slide, setSlide] = useState(0);
   const [voiceTab, setVoiceTab] = useState(0);
+  const [briefTab, setBriefTab] = useState(0);
   const [activeSection, setActiveSection] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [bookPkg, setBookPkg] = useState<typeof PACKAGES[number]>('beta');
@@ -163,7 +210,7 @@ function Index() {
             <p className="hero-lede">Skip the WhatsApp ghosting, summer-eviction lease traps, and MUP confusion. We handle your airport pickup, 5+ verified apartment viewings in 72 hours, and warm handoffs to vetted Montenegrin lawyers and trusted local tradespeople.</p>
             <Button variant="editorial" className="hero-cta" onClick={() => cta()}>Claim your Founding Beta spot, €599 ↗</Button>
             <p className="hero-fineprint">Normally €1,490 · 3 of 5 beta spots left for Nov/Dec</p>
-            <button type="button" className="text-link" onClick={() => setChecklist(true)}>Download free pre-arrival checklist →</button>
+            <button type="button" className="text-link" onClick={() => setChecklist(true)}>{`Download your ${CHECKLIST_NAME} →`}</button>
           </Reveal>
           <Reveal className="hero-visual">
             <div className="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Montenegro hubs" tabIndex={0} onKeyDown={event => { if (event.key === 'ArrowLeft') setSlide((slide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length); if (event.key === 'ArrowRight') setSlide((slide + 1) % HERO_SLIDES.length); }}>
@@ -215,11 +262,14 @@ function Index() {
         </figure>
         <div>
           <span className="eyebrow">Who's behind this</span>
-          <h2 className="founder-name">We paid €10,000+ and lost 29 months learning Montenegro the hard way, so you don’t have to.</h2>
-          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">When we moved to Montenegro in December 2023, we tried to figure it out ourselves. Big mistake. It took us until May 2026, living in three different cities along the way, just to reach the life we came here for.</p>
-          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">Before we finally got settled with three cars, three dogs, and our own <a href="https://tinyurl.com/demeterrace" target="_blank" rel="noreferrer">organic permaculture farm</a>, we went through 4 immigration experts, 7 accountants, 2 lawyers, and 8 property agents. Even after all of that, we were still ignored by local repair people, MUP, banks, customs, and police. We opened a company, transitioned to property-based residency, and hit every wall in the country.</p>
-          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">Here is the truth nobody tells you before you land: Montenegro runs like a small village. Without real relationships with the people who actually pull the levers, nothing moves, no matter how polite your emails are.</p>
-          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.7]">We wasted well over €10,000 on wrong turns and dead-end professionals, never mind 29 months of frustration. If someone had handed us a vetted shortcut like Montenegro Landing Pad in December 2023, we would have gladly paid €10,000 for it on day one. Now, we’re giving you the exact relationships and playbook we built.</p>
+          <h2 className="founder-name">We are out to end the Montenegro newcomer tax and make your first 14 days effortless.</h2>
+          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.68]">Our goal is simple: turn what usually takes 29 frustrating months of trial and error into the smoothest 14 days you have ever had in Europe.</p>
+          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.68]">Where we started: when we moved to Montenegro in December 2023, we thought it was going to be easy; after all we have moved across continents several times already, we had zero local connections and tried to figure everything out ourselves.</p>
+          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.68]">It took until May 2026, living in three different cities along the way, just to reach our little piece of paradise with three cars, three dogs, and our own <a href="https://tinyurl.com/demeterrace" target="_blank" rel="noreferrer">organic permaculture farm</a>. Along the way we went through 4 immigration experts, 7 accountants, 2 lawyers, and 8 property agents, spending well over €10,000 while still getting ignored by local repair people, banks, MUP, customs, and police.</p>
+          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.68]">What made no sense: once we finally cracked the code, we saw why newcomers get burned. Traditional agencies hide behind vague custom quotes, take commissions from landlords, and walk away the moment legal papers are filed, leaving you alone in a small-village culture where nothing moves without real relationships.</p>
+          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.68]">What we decided to do: we built the exact shortcut we would have gladly paid €10,000 for in December 2023. A 100% conflict-free, fixed-price arrival partner that takes zero kickbacks, guarantees 5+ verified viewings in 72 hours, and connects you directly to licensed attorneys and 20+ vetted local tradespeople nationwide.</p>
+          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.68]">What this means for you: you skip the 29-month learning curve and wasted fees, step off the plane with a real local team in your corner, and start actually living here in two weeks.</p>
+          <p className="founder-note max-w-[60ch] text-[17px] leading-[1.68]">Where we are taking this: five years from now, if we do our job right, moving to Montenegro stops being a cautionary tale on Reddit. Honest local tradespeople and fair landlords thrive, newcomers stop getting ripped off, and Montenegro becomes known not just for its beauty, but as the easiest place in Europe to build a new life.</p>
         </div>
       </Reveal></section>
 
@@ -250,6 +300,7 @@ function Index() {
         <Reveal className="callouts">
           <div className="callout"><p><strong>100% conflict-free advisor:</strong> We never take secret landlord or contractor kickbacks. If an apartment has a bad contract or hidden flaw, we tell you to walk away.</p></div>
           <div className="callout"><p>Backed by our vetted nationwide network: licensed Montenegrin attorneys, bilingual dispatchers, 20+ vetted local tradespeople (plumbers, electricians, AC &amp; appliance techs), and pre-screened landlords across the country.</p></div>
+          <div className="callout"><p>Lawyers file your MUP papers. We actually pick you up at Tivat or Podgorica, verify your White Card, walk 5+ apartments with you to stop June 1st eviction traps, set up fiber internet, and hand you 20+ vetted local tradespeople.</p></div>
         </Reveal>
         <Reveal>
           <div className="value-grid">{VALUES.map(([title, value], i) => <div className="value-item" key={title}><Check size={16} strokeWidth={1.5}/><div>{i > 3 && <span className="bonus">Included bonus</span>}<h3>{title}</h3></div><span className="value-amount">€{value} value</span></div>)}</div>
@@ -259,6 +310,7 @@ function Index() {
 
       <section className="pricing-band" id="pricing" data-nav-section="pricing"><div className="page-width pricing-wrap">
         <Reveal className="who-not-note"><p className="max-w-[58ch] mx-auto text-center text-[#2E3D42]">Who this is not for: €350/month budget backpackers or anyone looking for legal shortcuts around MUP. Built strictly for remote professionals, founders, and families who refuse to waste several months in Montenegro.</p></Reveal>
+        <Reveal className="pricing-transparency"><p>Unlike relocation agencies that hide fees behind "custom quotes," our Founding Beta is fixed at €599 (or €199 deposit today + €400 only after you walk 5+ verified apartments).</p></Reveal>
         <Reveal className="pricing-grid">
           <div className="price-box flex flex-col justify-between">
             <div className="price-top"><span className="eyebrow">Founding beta invitation</span><span className="price-badge">{OFFER.spotsLeft} of 5 beta spots left for Nov/Dec</span></div>
@@ -272,16 +324,28 @@ function Index() {
             <Button variant="editorial" className="price-cta mt-auto" onClick={() => cta('executive')}>Request Executive & Family <ArrowUpRight/></Button>
           </div>
         </Reveal>
-        <Reveal className="guarantee"><ShieldCheck size={20} strokeWidth={1.5}/><h3>The 72-hour viewing and zero-error guarantee</h3><p>If we don’t get you inside 5+ verified apartments within 72 hours of kickoff, or if you miss a step due to an incomplete checklist, we refund 100% of your fee and cover up to €300 in extra bridge accommodation.</p></Reveal>
+        <Reveal className="guarantee"><ShieldCheck size={20} strokeWidth={1.5}/><p className="guarantee-lead">Most agencies tell you "no timeline is guaranteed." While MUP and banks control legal approvals, we put skin in the game on what we control: execution speed and zero checklist errors.</p><h3>The 72-hour viewing and zero-error guarantee</h3><p>If we don’t get you inside 5+ verified apartments within 72 hours of kickoff, or if you miss a step due to an incomplete checklist, we refund 100% of your fee and cover up to €300 in extra bridge accommodation.</p></Reveal>
         <p className="ps-note max-w-2xl mx-auto text-center text-[15px] text-[#2E3D42] mt-6">P.S. Our 2-arrivals-per-week cap is real: we personally vet every landlord and lease shortlist before you ever step inside. Once the remaining Nov/Dec beta spots are claimed, the rate moves to €1,490.</p>
         <p className="legal">We are a practical settling-in coordinator, not a law firm or real-estate agency. Direct rent, hotel, and licensed lawyer fees are paid directly to providers.</p>
       </div></section>
+
+      <section className="brief page-width" id="brief" data-nav-section="brief"><Reveal>
+        <h2 className="section-title">The 2026 Relocation Brief</h2>
+        <p className="brief-subtitle">The exact rules, timelines, and banking realities we coordinate around, so nothing catches you off guard.</p>
+      </Reveal>
+        <div className="brief-tabs" role="tablist" aria-label="Relocation brief topics">{BRIEF_TABS.map((tab, i) => <Button key={tab.label} type="button" role="tab" aria-selected={briefTab === i} variant={briefTab === i ? 'selected' : 'choice'} className="brief-tab" onClick={() => setBriefTab(i)}>{tab.label}</Button>)}</div>
+        <AnimatePresence mode="wait"><motion.div key={briefTab} className="brief-panel" role="tabpanel" initial={{ opacity: reduced ? 1 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .3 }}>
+          <p className="brief-lead">{BRIEF_TABS[briefTab]?.lead}</p>
+          <ul className="brief-list">{BRIEF_TABS[briefTab]?.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>
+          {BRIEF_TABS[briefTab]?.note && <p className="brief-note">{BRIEF_TABS[briefTab]?.note}</p>}
+        </motion.div></AnimatePresence>
+      </section>
 
       <section className="section page-width faq-layout" id="faq"><Reveal>
         <span className="eyebrow">A few things, clearly answered</span><h2 className="section-title">Before you<br/>make the move.</h2><p className="section-note">A clear plan starts with clear expectations.</p>
       </Reveal><Reveal><Accordion type="single" collapsible>{FAQS.map(([question, answer], i) => <AccordionItem key={question} value={`faq-${i}`}><AccordionTrigger className="faq-question">{question}</AccordionTrigger><AccordionContent className="faq-answer">{answer}</AccordionContent></AccordionItem>)}</Accordion></Reveal></section>
 
-      <section className="page-width hvco-wrap" id="checklist"><Reveal className="hvco"><div><h2 className="hvco-title">Not landing for 60+ days?</h2><p className="hvco-copy">Grab our free 3-page pre-arrival sequence checklist: avoid the €600 White Card border fine, bank Catch-22, and June 1st lease trap.</p></div><Button variant="editorial" className="header-cta hvco-cta" onClick={() => setChecklist(true)}>Send me the free checklist →</Button></Reveal></section>
+      <section className="page-width hvco-wrap" id="checklist"><Reveal className="hvco"><div><h2 className="hvco-title">Not landing for 60+ days?</h2><p className="hvco-copy">{`Grab our ${CHECKLIST_NAME}: avoid the €600 White Card border fine, bank Catch-22, and June 1st lease trap.`}</p></div><Button variant="editorial" className="header-cta hvco-cta" onClick={() => setChecklist(true)}>Send me the free checklist →</Button></Reveal></section>
     </main>
 
     <footer className="footer"><div className="page-width"><div className="footer-top"><Wordmark/><Button variant="editorial" className="header-cta" onClick={() => cta()}>Your next chapter starts here <ArrowUpRight/></Button></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Montenegro Landing Pad. A softer landing, nationwide.</span><div className="footer-links"><a href={waLink("Hi, I'm planning a move to Montenegro and have a question about the Landing Pad.")} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight className="inline" size={10}/></a><span>Tivat · Kotor · Budva · Podgorica · Danilovgrad · Kolašin · Bar (and surrounding areas)</span></div></div></div></footer>
