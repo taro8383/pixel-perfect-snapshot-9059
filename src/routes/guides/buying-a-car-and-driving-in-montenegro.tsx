@@ -67,15 +67,6 @@ function CarGuide() {
         </table>
       </section>
 
-      <section>
-        <h2>Where to go next</h2>
-        <div className="guide-internal-links">
-          <Link to="/guides/apostilles-and-court-translators-montenegro">Apostilles and court translators <ArrowRight size={13}/></Link>
-          <Link to="/guides/finding-reliable-tradespeople-montenegro">Finding reliable tradespeople <ArrowRight size={13}/></Link>
-          <Link to="/locations/kolasin-relocation">Kolašin location guide <ArrowRight size={13}/></Link>
-          <Link to="/locations/budva-riviera-relocation">Budva location guide <ArrowRight size={13}/></Link>
-        </div>
-      </section>
     </GuideLayout>
   );
 }

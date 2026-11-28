@@ -66,14 +66,6 @@ function BankingGuide() {
         </ul>
       </section>
 
-      <section>
-        <h2>Where to go next</h2>
-        <div className="guide-internal-links">
-          <Link to="/guides/montenegro-residency-routes-2026-2027">Residency routes for 2026 and 2027 <ArrowRight size={13}/></Link>
-          <Link to="/guides/montenegro-relocation-concierge-vs-law-firm">Concierge vs. law firm <ArrowRight size={13}/></Link>
-          <Link to="/guides">All Montenegro guides <ArrowRight size={13}/></Link>
-        </div>
-      </section>
     </GuideLayout>
   );
 }

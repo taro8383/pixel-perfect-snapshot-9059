@@ -63,15 +63,6 @@ function ApostillesGuide() {
         </table>
       </section>
 
-      <section>
-        <h2>Where to go next</h2>
-        <div className="guide-internal-links">
-          <Link to="/guides/montenegro-residency-routes-2026-2027">Residency routes for 2026 and 2027 <ArrowRight size={13}/></Link>
-          <Link to="/guides/moving-to-montenegro-checklist">Your first 30 days <ArrowRight size={13}/></Link>
-          <Link to="/guides/bank-account-and-residency-catch-22">Bank account and residency Catch-22 <ArrowRight size={13}/></Link>
-          <Link to="/guides/renting-apartment-montenegro-long-term">Renting an apartment long term <ArrowRight size={13}/></Link>
-        </div>
-      </section>
     </GuideLayout>
   );
 }

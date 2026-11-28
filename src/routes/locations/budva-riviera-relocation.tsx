@@ -70,14 +70,6 @@ function BudvaGuide() {
         </table>
       </section>
 
-      <section>
-        <h2>Where to go next</h2>
-        <div className="guide-internal-links">
-          <Link to="/guides/renting-apartment-montenegro-long-term">Renting an apartment long term <ArrowRight size={13}/></Link>
-          <Link to="/guides/cost-of-living-montenegro-2026">Cost of living in Montenegro in 2026 <ArrowRight size={13}/></Link>
-          <Link to="/locations">All location guides <ArrowRight size={13}/></Link>
-        </div>
-      </section>
     </GuideLayout>
   );
 }

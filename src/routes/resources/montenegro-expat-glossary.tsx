@@ -61,15 +61,6 @@ function Glossary() {
         <p>Most of these terms appear within the first month of a move. Save this page alongside the first 30 days checklist, and confirm any document requirement with a licensed Montenegrin attorney before you submit it.</p>
       </section>
 
-      <section>
-        <h2>Where to go next</h2>
-        <div className="guide-internal-links">
-          <Link to="/guides/moving-to-montenegro-checklist">Your first 30 days <ArrowRight size={13}/></Link>
-          <Link to="/guides/renting-apartment-montenegro-long-term">Renting an apartment long term <ArrowRight size={13}/></Link>
-          <Link to="/guides/bank-account-and-residency-catch-22">Bank account and residency Catch-22 <ArrowRight size={13}/></Link>
-          <Link to="/guides">All guides <ArrowRight size={13}/></Link>
-        </div>
-      </section>
     </GuideLayout>
   );
 }

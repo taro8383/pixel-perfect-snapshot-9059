@@ -67,15 +67,6 @@ function SimAndAppsGuide() {
         <p>Euronet machines often offer a conversion at a poor rate with high fees. Use NLB or Erste bank ATMs instead and decline dynamic currency conversion so your own bank applies the exchange rate. Check your bank’s foreign withdrawal allowance before you travel.</p>
       </section>
 
-      <section>
-        <h2>Where to go next</h2>
-        <div className="guide-internal-links">
-          <Link to="/guides/moving-to-montenegro-checklist">Your first 30 days <ArrowRight size={13}/></Link>
-          <Link to="/guides/montenegro-utilities-epcg-water-internet">Utilities and fiber internet <ArrowRight size={13}/></Link>
-          <Link to="/guides/cost-of-living-montenegro-2026">Cost of living in Montenegro in 2026 <ArrowRight size={13}/></Link>
-          <Link to="/locations">Location guides <ArrowRight size={13}/></Link>
-        </div>
-      </section>
     </GuideLayout>
   );
 }

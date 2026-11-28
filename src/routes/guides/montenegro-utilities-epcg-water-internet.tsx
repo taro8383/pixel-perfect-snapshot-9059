@@ -68,15 +68,6 @@ function UtilitiesGuide() {
         <p>Brief outages are more common outside the main cities. A small UPS keeps your router, laptop, and fridge running long enough to protect work and food. For hillside properties, ask whether water pumps depend on electricity and whether the landlord has a backup plan.</p>
       </section>
 
-      <section>
-        <h2>Where to go next</h2>
-        <div className="guide-internal-links">
-          <Link to="/guides/renting-apartment-montenegro-long-term">Renting an apartment long term <ArrowRight size={13}/></Link>
-          <Link to="/guides/cost-of-living-montenegro-2026">Cost of living in Montenegro in 2026 <ArrowRight size={13}/></Link>
-          <Link to="/guides/montenegro-sim-esim-and-local-apps">SIM cards and local apps <ArrowRight size={13}/></Link>
-          <Link to="/locations">Location guides <ArrowRight size={13}/></Link>
-        </div>
-      </section>
     </GuideLayout>
   );
 }

@@ -61,15 +61,6 @@ function OurStory() {
         <p>In December 2023 we would have gladly paid €10,000 for an honest local partner. So we built one. Montenegro Landing Pad is a 100% conflict-free arrival partner with a fixed price, zero landlord or contractor kickbacks, a 72-hour viewing guarantee, and direct introductions to licensed attorneys and 20+ vetted local tradespeople nationwide.</p>
       </section>
 
-      <section>
-        <h2>See how we compare</h2>
-        <div className="guide-internal-links">
-          <Link to="/guides/montenegro-relocation-concierge-vs-law-firm">Concierge vs. law firm vs. DIY <ArrowRight size={13}/></Link>
-          <Link to="/guides/moving-to-montenegro-checklist">Your first 30 days <ArrowRight size={13}/></Link>
-          <Link to="/guides/finding-reliable-tradespeople-montenegro">Finding reliable tradespeople <ArrowRight size={13}/></Link>
-          <Link to="/locations">Location guides <ArrowRight size={13}/></Link>
-        </div>
-      </section>
     </GuideLayout>
   );
 }

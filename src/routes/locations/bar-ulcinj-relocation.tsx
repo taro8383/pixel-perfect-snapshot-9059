@@ -62,14 +62,6 @@ function BarUlcinjGuide() {
         <p>Flats near the centre of Bar are generally straightforward. Hillside properties can have weaker water pressure and less stable electricity, particularly in older buildings. Ask for recent EPCG and Vodovod bills, test the pressure during a viewing, and plan a UPS backup for your router and work equipment if you will be working remotely.</p>
       </section>
 
-      <section>
-        <h2>Where to go next</h2>
-        <div className="guide-internal-links">
-          <Link to="/guides/renting-apartment-montenegro-long-term">Renting an apartment long term <ArrowRight size={13}/></Link>
-          <Link to="/guides/cost-of-living-montenegro-2026">Cost of living in Montenegro in 2026 <ArrowRight size={13}/></Link>
-          <Link to="/locations">All location guides <ArrowRight size={13}/></Link>
-        </div>
-      </section>
     </GuideLayout>
   );
 }

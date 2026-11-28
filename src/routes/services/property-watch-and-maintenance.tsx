@@ -69,15 +69,6 @@ function PropertyWatch() {
         </ul>
       </section>
 
-      <section>
-        <h2>Where to go next</h2>
-        <div className="guide-internal-links">
-          <Link to="/guides/finding-reliable-tradespeople-montenegro">Finding reliable tradespeople <ArrowRight size={13}/></Link>
-          <Link to="/guides/montenegro-utilities-epcg-water-internet">Utilities and fiber internet <ArrowRight size={13}/></Link>
-          <Link to="/guides/renting-apartment-montenegro-long-term">Renting an apartment long term <ArrowRight size={13}/></Link>
-          <Link to="/locations">Location guides <ArrowRight size={13}/></Link>
-        </div>
-      </section>
     </GuideLayout>
   );
 }

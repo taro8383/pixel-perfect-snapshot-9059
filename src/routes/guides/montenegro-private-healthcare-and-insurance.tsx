@@ -67,15 +67,6 @@ function HealthcareGuide() {
         <p>Many antibiotics and everyday medications require a local prescription. Bring an initial supply in original packaging with a copy of your prescription, then register with a local doctor who can issue renewals. Pharmacies in the main hubs are well stocked, but smaller towns may need an order from the nearest city.</p>
       </section>
 
-      <section>
-        <h2>Where to go next</h2>
-        <div className="guide-internal-links">
-          <Link to="/guides/montenegro-residency-routes-2026-2027">Residency routes for 2026 and 2027 <ArrowRight size={13}/></Link>
-          <Link to="/guides/cost-of-living-montenegro-2026">Cost of living in Montenegro in 2026 <ArrowRight size={13}/></Link>
-          <Link to="/guides/bank-account-and-residency-catch-22">Bank account and residency Catch-22 <ArrowRight size={13}/></Link>
-          <Link to="/locations">Location guides <ArrowRight size={13}/></Link>
-        </div>
-      </section>
     </GuideLayout>
   );
 }

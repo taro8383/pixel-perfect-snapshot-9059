@@ -68,15 +68,6 @@ function TradespeopleGuide() {
         <p>Our 90-day Local Price Tradespeople Shield gives newcomers access to 20+ vetted plumbers, electricians, and appliance technicians at local rates. Per-job repair coordination means you get a named person, a written scope, and a fair price instead of a guessing game. That support is available nationwide, not just in the coastal hubs.</p>
       </section>
 
-      <section>
-        <h2>Where to go next</h2>
-        <div className="guide-internal-links">
-          <Link to="/guides/montenegro-relocation-concierge-vs-law-firm">Concierge vs. law firm <ArrowRight size={13}/></Link>
-          <Link to="/guides/cost-of-living-montenegro-2026">Cost of living in Montenegro in 2026 <ArrowRight size={13}/></Link>
-          <Link to="/guides/renting-apartment-montenegro-long-term">Renting an apartment long term <ArrowRight size={13}/></Link>
-          <Link to="/locations">Location guides <ArrowRight size={13}/></Link>
-        </div>
-      </section>
     </GuideLayout>
   );
 }

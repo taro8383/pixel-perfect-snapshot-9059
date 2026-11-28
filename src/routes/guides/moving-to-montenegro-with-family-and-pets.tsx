@@ -67,15 +67,6 @@ function FamilyGuide() {
         <p>Ask about pets before you view a property, and get written approval in the notarized 12-month lease. Coastal summer rentals are the least flexible. Our Executive & Family tier adds school and pediatrician introductions, car coordination, full utility handover, and 90 days of priority WhatsApp concierge support.</p>
       </section>
 
-      <section>
-        <h2>Where to go next</h2>
-        <div className="guide-internal-links">
-          <Link to="/guides/moving-to-montenegro-checklist">Your first 30 days <ArrowRight size={13}/></Link>
-          <Link to="/guides/renting-apartment-montenegro-long-term">Renting an apartment long term <ArrowRight size={13}/></Link>
-          <Link to="/locations/danilovgrad-relocation">Danilovgrad location guide <ArrowRight size={13}/></Link>
-          <Link to="/guides/montenegro-private-healthcare-and-insurance">Healthcare and insurance <ArrowRight size={13}/></Link>
-        </div>
-      </section>
     </GuideLayout>
   );
 }

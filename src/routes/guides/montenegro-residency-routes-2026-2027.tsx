@@ -64,14 +64,6 @@ function ResidencyRoutesGuide() {
         <p>This guide explains practical route selection and timing. It is not legal advice. Final filings, document acceptability, and the current Foreigners Act interpretation should always be confirmed with a licensed Montenegrin attorney before you submit to MUP.</p>
       </section>
 
-      <section>
-        <h2>Where to go next</h2>
-        <div className="guide-internal-links">
-          <Link to="/guides/bank-account-and-residency-catch-22">Bank account and residency Catch-22 <ArrowRight size={13}/></Link>
-          <Link to="/guides/montenegro-relocation-concierge-vs-law-firm">Concierge vs. law firm <ArrowRight size={13}/></Link>
-          <Link to="/guides">All Montenegro guides <ArrowRight size={13}/></Link>
-        </div>
-      </section>
     </GuideLayout>
   );
 }

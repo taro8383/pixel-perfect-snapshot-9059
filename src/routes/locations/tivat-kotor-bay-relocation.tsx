@@ -77,14 +77,6 @@ function TivatKotorGuide() {
         <p>Bay apartments near the water can feel damp in winter, especially in older stone buildings with weak ventilation. Ask about dehumidification, heating type, and recent damp repairs before you commit. Parking is the second practical constraint, so view the building at a busy hour. Fiber coverage is broad, but historic stone walls can complicate installation. Get the provider, speed, and installation date in writing.</p>
       </section>
 
-      <section>
-        <h2>Where to go next</h2>
-        <div className="guide-internal-links">
-          <Link to="/guides/renting-apartment-montenegro-long-term">Renting an apartment long term <ArrowRight size={13}/></Link>
-          <Link to="/guides/cost-of-living-montenegro-2026">Cost of living in Montenegro in 2026 <ArrowRight size={13}/></Link>
-          <Link to="/locations">All location guides <ArrowRight size={13}/></Link>
-        </div>
-      </section>
     </GuideLayout>
   );
 }
