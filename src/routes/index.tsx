@@ -32,9 +32,10 @@ export function Wordmark() {
 
 function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
   const reduced = useReducedMotion();
-  // Keep initial values identical on the server and the first client render.
-  // Reduced motion is handled by the transition, which is not serialized to HTML.
-  return <motion.div className={className} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.05, margin: '120px 0px' }} transition={{ duration: reduced ? 0 : .45, ease: [.22, 1, .36, 1] }}>{children}</motion.div>;
+  // Content is visible from the first paint, so jumping quickly to the bottom
+  // never leaves a blank gap while an off-screen reveal waits to trigger.
+  // Initial values stay identical on the server and the first client render.
+  return <motion.div className={className} initial={{ opacity: 1, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.05, margin: '120px 0px' }} transition={{ duration: reduced ? 0 : .45, ease: [.22, 1, .36, 1] }}>{children}</motion.div>;
 }
 
 const CITY_DATA = [

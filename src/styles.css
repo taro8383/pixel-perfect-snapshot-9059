@@ -410,6 +410,8 @@ section[id] { scroll-margin-top: 104px; }
 .guide-updated { font-size: 11px; color: var(--meta); margin: 0 0 28px; }
 .guide-summary { border-left: 2px solid var(--primary); padding-left: 20px; margin-bottom: 48px; }
 .guide-summary p { font-size: 17px; line-height: 1.68; color: var(--body); margin: 0; }
+.guide-inline-link { color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.guide-inline-link:hover { color: var(--ink); }
 .guide-hero-image { margin: 0 0 40px; }
 .guide-hero-image img { display: block; border: 1px solid var(--hairline); }
 .guide-hero-image figcaption { margin-top: 10px; font-size: 11px; line-height: 1.6; color: var(--meta); }

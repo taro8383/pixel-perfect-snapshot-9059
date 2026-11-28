@@ -32,35 +32,29 @@ function OurStory() {
       breadcrumb="Our story"
       eyebrow="Why we exist"
       title="Our 29-month Montenegro story"
-      summary="We arrived in Montenegro in December 2023 believing the move would be easy. It took until May 2026, three cities, 21 professionals, and well over €10,000 to reach our little piece of paradise with three cars, three dogs, and our own organic permaculture farm. We built Montenegro Landing Pad so you do not have to repeat that expensive learning curve."
+      summary="We arrived in Montenegro in December 2023 thinking we could wing it. Twenty-nine months, three cities, 21 professionals, and well over €10,000 later, we built the exact shortcut we wished had existed on day one."
       faqs={FAQS}
       heroImage={{ src: publicUrl('/OURSTORY.png'), alt: 'Green valley and mountain peaks under low clouds in Montenegro', caption: 'The Montenegro landscape where our story began' }}
       bookingDrawer
     >
       <section>
-        <h2>Where we started</h2>
-        <p>We had moved across continents before, so we assumed we could handle Montenegro alone. What we underestimated was the local network behind every practical step. With zero local connections, we had to find our own landlords, accountants, tradespeople, lawyers, and property agents, often by trial and error.</p>
+        <h2>Thinking we could figure it out alone</h2>
+        <p>We had moved across countries before. We knew how to pack boxes, book flights, read contracts, and ask smart questions. So when we landed in Montenegro in December 2023, we made the exact mistake almost every capable newcomer makes: we assumed that if we worked hard, stayed polite, and hired a few specialists, everything would fall into place in a month or two. Instead, it took us until May 2026, 29 long months, to reach the life we actually came here to build.</p>
       </section>
 
       <section>
-        <h2>What the 29 months cost</h2>
-        <ul className="guide-checklist">
-          <li>We lived in three different cities while working out where we actually wanted to settle.</li>
-          <li>We opened a company and later switched to a property-based residency route.</li>
-          <li>We worked through 4 immigration experts, 7 accountants, 2 lawyers, and 8 property agents.</li>
-          <li>We spent well over €10,000, while still getting ignored by local repair people, banks, MUP, customs, and police.</li>
-          <li>By May 2026 we had three cars, three dogs, and our own organic permaculture farm, documented at <a href="https://tinyurl.com/demeterrace" target="_blank" rel="noreferrer">https://tinyurl.com/demeterrace</a>.</li>
-        </ul>
+        <h2>The 21-professional carousel and €10,000+ tuition</h2>
+        <p>Nobody warns you how frustrating it feels when nothing moves and nobody calls you back. With zero local connections on arrival, every practical step became an expensive guessing game. Over those 29 months, we lived in three different cities, opened a local company, and later transitioned to a property-based residency route. We worked through 4 immigration experts, 7 accountants, 2 lawyers, and 8 property agents. Even after hiring 21 professionals, we still got ignored by local repair people when things broke, and we still hit dead ends at banks, MUP counters, customs desks, and police offices. Every time we thought we were two weeks away from being settled, another three months disappeared.</p>
       </section>
 
       <section>
-        <h2>Why Montenegro runs like a village</h2>
-        <p>Once we finally cracked the code, the pattern was obvious. Formal rules exist, but progress depends on who you know. Traditional agencies hide behind vague custom quotes, take commissions from landlords, and walk away once the legal papers are filed. Newcomers are left alone in a small-village culture where nothing moves without real relationships.</p>
+        <h2>Why Montenegro runs like a small village</h2>
+        <p>Somewhere along the way, the pattern became obvious. Montenegro is not broken in the way people complain about online. With roughly 620,000 residents, it simply operates like a small village. Rules exist on paper, but progress in real life runs on personal trust. Without someone local vouching for you, you get quoted tourist prices, offered winter-only leases, or left waiting on unanswered WhatsApp messages. Traditional relocation agencies knew this, yet most hid behind vague custom quotes, took commissions from landlords, and walked away the moment legal filings were submitted.</p>
       </section>
 
       <section>
-        <h2>The shortcut we wished existed</h2>
-        <p>In December 2023 we would have gladly paid €10,000 for an honest local partner. So we built one. Montenegro Landing Pad is a 100% conflict-free arrival partner with a fixed price, zero landlord or contractor kickbacks, a 72-hour viewing guarantee, and direct introductions to licensed attorneys and 20+ vetted local tradespeople nationwide.</p>
+        <h2>From 29 months of friction to our piece of paradise</h2>
+        <p>By May 2026, after finally building the right local relationships, the noise stopped. Today we are settled with three cars, three dogs, and our own <a className="guide-inline-link" href="https://tinyurl.com/demeterrace" target="_blank" rel="noopener noreferrer">organic permaculture farm</a>. Once you get past the front door, Montenegro gives you clean mountain air, safety, real food, and a pace of living you cannot buy in Western Europe. Looking back at December 2023, if a service like Montenegro Landing Pad had existed when we landed, I would have gladly paid over €10,000 for it on day one. We already spent more than that on dead-end fees alone, never mind the lost time. That is why we built a 100% conflict-free arrival partner with transparent fixed pricing, a 72-hour viewing guarantee, licensed legal partners, and 20+ vetted local tradespeople nationwide.</p>
       </section>
 
     </GuideLayout>
