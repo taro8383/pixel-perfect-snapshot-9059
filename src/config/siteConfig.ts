@@ -1,3 +1,6 @@
+// TODO: replace with the final production domain when known
+export const SITE_URL = 'https://pixel-perfect-snapshot-9059.lovable.app';
+
 // TODO: replace with your real name
 export const FOUNDER_NAME = '[Insert your real name]';
 

@@ -5,13 +5,26 @@ import { ArrowUpRight, Check, Home, MapPin, Plane, ShieldCheck, Wifi } from 'luc
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { BookingDrawer, ChecklistModal } from '@/components/booking-drawer';
+import { faqJsonLd, type GuideFaq } from '@/components/GuideLayout';
 import { HUBS, OFFER, type PACKAGES } from '@/lib/arrival';
 import { waLink } from '@/components/booking-drawer';
-import { CHECKLIST_NAME, FOUNDER_PHOTO_URL } from '@/config/siteConfig';
+import { CHECKLIST_NAME, FOUNDER_PHOTO_URL, SITE_URL } from '@/config/siteConfig';
 import { BrandLogo } from '@/components/BrandLogo';
 
 export const Route = createFileRoute('/')({
-  head: () => ({ meta: [{ title: 'Montenegro Landing Pad | Your arrival, thoughtfully handled' }, { name: 'description', content: 'Nationwide arrival concierge in Montenegro. Verified apartment viewings, airport pickup, SIM setup and lawyer and bank handoffs in 14 days. Founding beta €599.' }, { property: 'og:title', content: 'Montenegro Landing Pad | Your next chapter starts here' }, { property: 'og:description', content: 'Land with a verified home, an active SIM and a clear settling-in plan. Serving Tivat, Kotor, Budva, Podgorica, Danilovgrad, Kolašin and Bar.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }), component: Index,
+  head: () => ({
+    meta: [
+      { title: 'Montenegro Landing Pad | Your arrival, thoughtfully handled' },
+      { name: 'description', content: 'Nationwide arrival concierge in Montenegro. Verified apartment viewings, airport pickup, SIM setup and lawyer and bank handoffs in 14 days. Founding beta €599.' },
+      { property: 'og:title', content: 'Montenegro Landing Pad | Your next chapter starts here' },
+      { property: 'og:description', content: 'Land with a verified home, an active SIM and a clear settling-in plan. Serving Tivat, Kotor, Budva, Podgorica, Danilovgrad, Kolašin and Bar.' },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:url', content: SITE_URL },
+      { name: 'twitter:card', content: 'summary_large_image' },
+    ],
+    links: [{ rel: 'canonical', href: SITE_URL }],
+    scripts: [{ type: 'application/ld+json', children: faqJsonLd(HOME_FAQS) }],
+  }), component: Index,
 });
 
 export function Wordmark() {
@@ -70,6 +83,8 @@ const FAQS = [
   ['What happens if none of the first 5 apartments fit?', 'We refine your criteria immediately and run a second 48-hour viewing sprint at no extra charge. If we fail to get you inside 5 verified, non-scam listings matching your agreed brief within 72 hours of kickoff, our guarantee refunds 100% of your fee plus up to €300 toward extra bridge accommodation.'],
   ['Why hire you instead of a traditional real-estate agent or law firm?', `Traditional agents earn commissions from landlords, and law firms stop at paperwork. Because we have no physical storefront overhead and take zero landlord or contractor kickbacks, 100% of our loyalty sits with you, bridging the gap from airport touchdown to working fiber internet and vetted tradespeople. Lawyers file your MUP papers. We actually pick you up at Tivat or Podgorica, verify your White Card, walk 5+ apartments with you to stop June 1st eviction traps, set up fiber internet, and hand you 20+ vetted local tradespeople.`],
 ];
+
+const HOME_FAQS: GuideFaq[] = FAQS.map(([question, answer]) => ({ question: question!, answer: answer! }));
 
 const UPLIFT_VOICES = [
   { quote: `I am living here as a foreigner for 7 years already. People are awesome. Country is very beautiful and safe. Just learn some local language to A2 at least and you will be absolutely fine.`, source: 'Reddit (r/montenegro)', url: 'https://www.reddit.com/r/montenegro/comments/1wx4cgl/moving_to_montenegro_as_a_couple_and_im_already/' },
@@ -168,6 +183,12 @@ function Index() {
   }, [slide]);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('booking')) setBooking(true);
+    if (params.get('checklist')) setChecklist(true);
+  }, []);
+
+  useEffect(() => {
     const targets = [...document.querySelectorAll<HTMLElement>('[data-nav-section]')];
     const update = () => {
       const marker = 140;
@@ -194,11 +215,11 @@ function Index() {
   return <>
     <header className="site-header"><div className="page-width header-inner">
       <Wordmark/>
-      <nav className="section-nav" aria-label="Page sections">{NAV_SECTIONS.map(section => <a key={section.id} href={`#${section.id}`} className={`section-nav-link ${activeSection === section.id ? 'is-active' : ''}`} aria-current={activeSection === section.id ? 'true' : undefined}>{section.label}</a>)}</nav>
+      <nav className="section-nav" aria-label="Page sections"><Link to="/guides" className="section-nav-link">Guides</Link>{NAV_SECTIONS.map(section => <a key={section.id} href={`#${section.id}`} className={`section-nav-link ${activeSection === section.id ? 'is-active' : ''}`} aria-current={activeSection === section.id ? 'true' : undefined}>{section.label}</a>)}</nav>
       <div className="header-right"><Button variant="editorial" className="header-cta" onClick={() => cta()}>Check arrival availability <ArrowUpRight strokeWidth={1.5}/></Button><span className="cap-status"><span className="status-dot"/>2 arrivals/week cap</span></div>
       <div className="mobile-nav">
         <button type="button" className="mobile-nav-trigger" aria-expanded={menuOpen} aria-controls="mobile-section-nav" onClick={() => setMenuOpen(!menuOpen)}>Sections <span>{menuOpen ? '−' : '+'}</span></button>
-        {menuOpen && <nav id="mobile-section-nav" className="mobile-nav-panel" aria-label="Page sections"><button type="button" className="mobile-nav-cta" onClick={() => { setMenuOpen(false); cta(); }}>Check arrival availability ↗</button>{NAV_SECTIONS.map(section => <a key={section.id} href={`#${section.id}`} className={activeSection === section.id ? 'is-active' : ''} aria-current={activeSection === section.id ? 'true' : undefined} onClick={() => setMenuOpen(false)}>{section.label}</a>)}</nav>}
+        {menuOpen && <nav id="mobile-section-nav" className="mobile-nav-panel" aria-label="Page sections"><Link to="/guides" onClick={() => setMenuOpen(false)}>Guides</Link><button type="button" className="mobile-nav-cta" onClick={() => { setMenuOpen(false); cta(); }}>Check arrival availability ↗</button>{NAV_SECTIONS.map(section => <a key={section.id} href={`#${section.id}`} className={activeSection === section.id ? 'is-active' : ''} aria-current={activeSection === section.id ? 'true' : undefined} onClick={() => setMenuOpen(false)}>{section.label}</a>)}</nav>}
       </div>
     </div></header>
 
@@ -348,7 +369,7 @@ function Index() {
       <section className="page-width hvco-wrap" id="checklist"><Reveal className="hvco"><div><h2 className="hvco-title">Not landing for 60+ days?</h2><p className="hvco-copy">{`Grab our ${CHECKLIST_NAME}: avoid the €600 White Card border fine, bank Catch-22, and June 1st lease trap.`}</p></div><Button variant="editorial" className="header-cta hvco-cta" onClick={() => setChecklist(true)}>Send me the free checklist →</Button></Reveal></section>
     </main>
 
-    <footer className="footer"><div className="page-width"><div className="footer-top"><Wordmark/><Button variant="editorial" className="header-cta" onClick={() => cta()}>Your next chapter starts here <ArrowUpRight/></Button></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Montenegro Landing Pad. A softer landing, nationwide.</span><div className="footer-links"><a href={waLink("Hi, I'm planning a move to Montenegro and have a question about the Landing Pad.")} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight className="inline" size={10}/></a><span>Tivat · Kotor · Budva · Podgorica · Danilovgrad · Kolašin · Bar (and surrounding areas)</span></div></div></div></footer>
+    <footer className="footer"><div className="page-width"><div className="footer-top"><Wordmark/><Button variant="editorial" className="header-cta" onClick={() => cta()}>Your next chapter starts here <ArrowUpRight/></Button></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Montenegro Landing Pad. A softer landing, nationwide.</span><div className="footer-links"><Link to="/guides">Guides</Link><a href={waLink("Hi, I'm planning a move to Montenegro and have a question about the Landing Pad.")} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight className="inline" size={10}/></a><span>Tivat · Kotor · Budva · Podgorica · Danilovgrad · Kolašin · Bar (and surrounding areas)</span></div></div></div></footer>
     <BookingDrawer key={bookPkg} pkg={bookPkg} open={booking} onOpenChange={setBooking}/>
     <ChecklistModal open={checklist} onOpenChange={setChecklist}/>
   </>;

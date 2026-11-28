@@ -10,9 +10,20 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  vite: {
+    // TODO: set to '/<repo-name>/' if not using a custom domain
+    base: '/',
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // Generate a real static HTML file for every route so search engines can crawl the site.
+    prerender: {
+      enabled: true,
+      crawlLinks: true,
+      concurrency: 8,
+      failOnError: true,
+    },
   },
 });

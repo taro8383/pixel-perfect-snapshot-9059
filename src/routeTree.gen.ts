@@ -13,6 +13,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as GuidesIndexRouteImport } from './routes/guides/index'
+import { Route as GuidesBankAccountAndResidencyCatch22RouteImport } from './routes/guides/bank-account-and-residency-catch-22'
+import { Route as GuidesMontenegroRelocationConciergeVsLawFirmRouteImport } from './routes/guides/montenegro-relocation-concierge-vs-law-firm'
+import { Route as GuidesMontenegroResidencyRoutes20262027RouteImport } from './routes/guides/montenegro-residency-routes-2026-2027'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -33,16 +37,47 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesBankAccountAndResidencyCatch22Route =
+  GuidesBankAccountAndResidencyCatch22RouteImport.update({
+    id: '/guides/bank-account-and-residency-catch-22',
+    path: '/guides/bank-account-and-residency-catch-22',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesMontenegroRelocationConciergeVsLawFirmRoute =
+  GuidesMontenegroRelocationConciergeVsLawFirmRouteImport.update({
+    id: '/guides/montenegro-relocation-concierge-vs-law-firm',
+    path: '/guides/montenegro-relocation-concierge-vs-law-firm',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuidesMontenegroResidencyRoutes20262027Route =
+  GuidesMontenegroResidencyRoutes20262027RouteImport.update({
+    id: '/guides/montenegro-residency-routes-2026-2027',
+    path: '/guides/montenegro-residency-routes-2026-2027',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/guides/bank-account-and-residency-catch-22': typeof GuidesBankAccountAndResidencyCatch22Route
+  '/guides/montenegro-relocation-concierge-vs-law-firm': typeof GuidesMontenegroRelocationConciergeVsLawFirmRoute
+  '/guides/montenegro-residency-routes-2026-2027': typeof GuidesMontenegroResidencyRoutes20262027Route
+  '/guides/': typeof GuidesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/guides/bank-account-and-residency-catch-22': typeof GuidesBankAccountAndResidencyCatch22Route
+  '/guides/montenegro-relocation-concierge-vs-law-firm': typeof GuidesMontenegroRelocationConciergeVsLawFirmRoute
+  '/guides/montenegro-residency-routes-2026-2027': typeof GuidesMontenegroResidencyRoutes20262027Route
+  '/guides': typeof GuidesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -50,19 +85,50 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/guides/bank-account-and-residency-catch-22': typeof GuidesBankAccountAndResidencyCatch22Route
+  '/guides/montenegro-relocation-concierge-vs-law-firm': typeof GuidesMontenegroRelocationConciergeVsLawFirmRoute
+  '/guides/montenegro-residency-routes-2026-2027': typeof GuidesMontenegroResidencyRoutes20262027Route
+  '/guides/': typeof GuidesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/admin'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/admin'
+    | '/guides/bank-account-and-residency-catch-22'
+    | '/guides/montenegro-relocation-concierge-vs-law-firm'
+    | '/guides/montenegro-residency-routes-2026-2027'
+    | '/guides/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/admin'
-  id: '__root__' | '/' | '/_authenticated' | '/auth' | '/_authenticated/admin'
+  to:
+    | '/'
+    | '/auth'
+    | '/admin'
+    | '/guides/bank-account-and-residency-catch-22'
+    | '/guides/montenegro-relocation-concierge-vs-law-firm'
+    | '/guides/montenegro-residency-routes-2026-2027'
+    | '/guides'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/_authenticated/admin'
+    | '/guides/bank-account-and-residency-catch-22'
+    | '/guides/montenegro-relocation-concierge-vs-law-firm'
+    | '/guides/montenegro-residency-routes-2026-2027'
+    | '/guides/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  GuidesBankAccountAndResidencyCatch22Route: typeof GuidesBankAccountAndResidencyCatch22Route
+  GuidesMontenegroRelocationConciergeVsLawFirmRoute: typeof GuidesMontenegroRelocationConciergeVsLawFirmRoute
+  GuidesMontenegroResidencyRoutes20262027Route: typeof GuidesMontenegroResidencyRoutes20262027Route
+  GuidesIndexRoute: typeof GuidesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -95,6 +161,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/bank-account-and-residency-catch-22': {
+      id: '/guides/bank-account-and-residency-catch-22'
+      path: '/guides/bank-account-and-residency-catch-22'
+      fullPath: '/guides/bank-account-and-residency-catch-22'
+      preLoaderRoute: typeof GuidesBankAccountAndResidencyCatch22RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/montenegro-relocation-concierge-vs-law-firm': {
+      id: '/guides/montenegro-relocation-concierge-vs-law-firm'
+      path: '/guides/montenegro-relocation-concierge-vs-law-firm'
+      fullPath: '/guides/montenegro-relocation-concierge-vs-law-firm'
+      preLoaderRoute: typeof GuidesMontenegroRelocationConciergeVsLawFirmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/montenegro-residency-routes-2026-2027': {
+      id: '/guides/montenegro-residency-routes-2026-2027'
+      path: '/guides/montenegro-residency-routes-2026-2027'
+      fullPath: '/guides/montenegro-residency-routes-2026-2027'
+      preLoaderRoute: typeof GuidesMontenegroResidencyRoutes20262027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -113,6 +207,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  GuidesBankAccountAndResidencyCatch22Route:
+    GuidesBankAccountAndResidencyCatch22Route,
+  GuidesMontenegroRelocationConciergeVsLawFirmRoute:
+    GuidesMontenegroRelocationConciergeVsLawFirmRoute,
+  GuidesMontenegroResidencyRoutes20262027Route:
+    GuidesMontenegroResidencyRoutes20262027Route,
+  GuidesIndexRoute: GuidesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
