@@ -83,6 +83,7 @@ export function GuideLayout({
   summary,
   faqs,
   bottomCta,
+  heroImage,
   bookingHub,
   checklistModal = false,
   children,
@@ -93,6 +94,7 @@ export function GuideLayout({
   summary: string;
   faqs: GuideFaq[];
   bottomCta?: ReactNode;
+  heroImage?: { src: string; alt: string; caption?: string };
   bookingHub?: typeof HUBS[number];
   bookingDrawer?: boolean;
   checklistModal?: boolean;
@@ -120,6 +122,12 @@ export function GuideLayout({
             <h1 className="guide-title">{title}</h1>
             <p className="guide-updated">Last updated: November 2026</p>
             <div className="guide-summary"><p>{summary}</p></div>
+            {heroImage && (
+              <figure className="guide-hero-image">
+                <img src={heroImage.src} alt={heroImage.alt} className="aspect-[21/9] w-full rounded-sm object-cover" />
+                {heroImage.caption && <figcaption>{heroImage.caption}</figcaption>}
+              </figure>
+            )}
             {children}
             <section className="guide-faq"><h2>Frequently asked questions</h2>{faqs.map(faq => <div className="guide-faq-item" key={faq.question}><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</section>
             {bottomCta}

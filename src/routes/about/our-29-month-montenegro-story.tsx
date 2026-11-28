@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowRight } from 'lucide-react';
 import { faqJsonLd, GuideLayout } from '@/components/GuideLayout';
-import { SITE_URL } from '@/config/siteConfig';
+import { SITE_URL, ogImageUrl, publicUrl } from '@/config/siteConfig';
 
 const FAQS = [
   { question: 'Why did it take 29 months?', answer: 'We arrived in December 2023 with no local connections. Until May 2026 we moved through three cities, opened a company, switched to a property-based residency route, and worked through 21 professionals before the pieces finally fit.' },
@@ -18,6 +18,7 @@ export const Route = createFileRoute('/about/our-29-month-montenegro-story')({
       { property: 'og:description', content: 'The true story behind a fixed-price, conflict-free arrival partner in Montenegro.' },
       { property: 'og:type', content: 'article' },
       { property: 'og:url', content: `${SITE_URL}/about/our-29-month-montenegro-story` },
+      { property: 'og:image', content: ogImageUrl('/profile.jpg') },
     ],
     links: [{ rel: 'canonical', href: `${SITE_URL}/about/our-29-month-montenegro-story` }],
     scripts: [{ type: 'application/ld+json', children: faqJsonLd(FAQS) }],
@@ -33,6 +34,7 @@ function OurStory() {
       title="Our 29-month Montenegro story"
       summary="We arrived in Montenegro in December 2023 believing the move would be easy. It took until May 2026, three cities, 21 professionals, and well over €10,000 to reach our little piece of paradise with three cars, three dogs, and our own organic permaculture farm. We built Montenegro Landing Pad so you do not have to repeat that expensive learning curve."
       faqs={FAQS}
+      heroImage={{ src: publicUrl('/profile.jpg'), alt: 'Montenegro Landing Pad founder in Montenegro', caption: 'Our beginning in Montenegro' }}
       bookingDrawer
     >
       <section>

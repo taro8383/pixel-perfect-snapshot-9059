@@ -9,7 +9,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -18,6 +18,10 @@ import { homeUrl, publicUrl } from "@/config/siteConfig";
 import { SiteChromeProvider } from "@/components/SiteChrome";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+
+// useLayoutEffect on the client prevents the old scroll position from flashing
+// before the new route paints. Fall back to useEffect during SSR.
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 function NotFoundComponent() {
   return (
@@ -97,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap&subset=latin,latin-ext" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -130,9 +134,9 @@ function RootComponent() {
   const router = useRouter();
   const location = useRouterState({ select: state => state.location });
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (location.hash) return;
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [location.pathname, location.hash]);
 
   useEffect(() => {

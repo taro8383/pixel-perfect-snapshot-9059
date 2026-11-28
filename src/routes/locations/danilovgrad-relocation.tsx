@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowRight } from 'lucide-react';
 import { faqJsonLd, GuideLayout } from '@/components/GuideLayout';
-import { SITE_URL } from '@/config/siteConfig';
+import { SITE_URL, ogImageUrl, publicUrl } from '@/config/siteConfig';
 
 const FAQS = [
   { question: 'Is Danilovgrad close enough to Podgorica for daily commuting?', answer: 'Yes. The valley is about 25 minutes from Podgorica Airport and central Podgorica by car, which makes it practical for commuting while offering much more space and lower rents.' },
@@ -18,6 +18,7 @@ export const Route = createFileRoute('/locations/danilovgrad-relocation')({
       { property: 'og:description', content: 'Space, gardens, lower rents, and practical utility checks in the Podgorica valley.' },
       { property: 'og:type', content: 'article' },
       { property: 'og:url', content: `${SITE_URL}/locations/danilovgrad-relocation` },
+      { property: 'og:image', content: ogImageUrl('/hero-danilovgrad.jpg') },
     ],
     links: [{ rel: 'canonical', href: `${SITE_URL}/locations/danilovgrad-relocation` }],
     scripts: [{ type: 'application/ld+json', children: faqJsonLd(FAQS) }],
@@ -33,6 +34,7 @@ function DanilovgradGuide() {
       title="Living in Danilovgrad"
       summary="Danilovgrad gives families, pet owners, and homesteaders room to breathe without coastal price inflation. Podgorica Airport is about 25 minutes away, and Tivat Airport takes 100 to 120 minutes. Indicative rents run €250 to €650 per month for one and two-bedroom homes, with gardens more common than on the coast. The checks that matter are rural fiber or mobile broadband, water supply, and electricity capacity."
       faqs={FAQS}
+      heroImage={{ src: publicUrl('/hero-danilovgrad.jpg'), alt: 'Countryside and hills around Danilovgrad in Montenegro', caption: 'The Danilovgrad valley in Montenegro' }}
       bookingHub="Kolašin & Danilovgrad"
       sectionHref="/locations"
       sectionLabel="Locations"

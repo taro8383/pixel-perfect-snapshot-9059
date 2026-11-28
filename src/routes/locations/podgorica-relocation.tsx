@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowRight } from 'lucide-react';
 import { faqJsonLd, GuideLayout } from '@/components/GuideLayout';
-import { SITE_URL } from '@/config/siteConfig';
+import { SITE_URL, ogImageUrl, publicUrl } from '@/config/siteConfig';
 
 const FAQS = [
   { question: 'Why choose Podgorica over the coast?', answer: 'Podgorica is cheaper, flatter, and easier to navigate year-round. It has the country’s best access to private healthcare, government offices, banks, and the main highway, which shortens most errands.' },
@@ -18,6 +18,7 @@ export const Route = createFileRoute('/locations/podgorica-relocation')({
       { property: 'og:description', content: 'Capital living, rents, healthcare access, and fiber for a practical year-round base.' },
       { property: 'og:type', content: 'article' },
       { property: 'og:url', content: `${SITE_URL}/locations/podgorica-relocation` },
+      { property: 'og:image', content: ogImageUrl('/hero-podgorica.jpg') },
     ],
     links: [{ rel: 'canonical', href: `${SITE_URL}/locations/podgorica-relocation` }],
     scripts: [{ type: 'application/ld+json', children: faqJsonLd(FAQS) }],
@@ -33,6 +34,7 @@ function PodgoricaGuide() {
       title="Moving to Podgorica"
       summary="Podgorica is Montenegro’s most practical year-round base. Podgorica Airport is 15 to 25 minutes away, while Tivat Airport takes 90 to 120 minutes. Indicative rents are €250 to €450 for a one-bedroom and €400 to €700 for a two-bedroom, well below coastal levels. The capital also offers the widest urban fiber coverage, the strongest private healthcare, and the easiest access to MUP and banks. The main adjustment is summer heat."
       faqs={FAQS}
+      heroImage={{ src: publicUrl('/hero-podgorica.jpg'), alt: 'Podgorica cityscape and modern streets in Montenegro', caption: 'Podgorica, the capital of Montenegro' }}
       bookingHub="Podgorica"
       sectionHref="/locations"
       sectionLabel="Locations"

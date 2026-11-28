@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowRight } from 'lucide-react';
 import { faqJsonLd, GuideLayout } from '@/components/GuideLayout';
-import { SITE_URL } from '@/config/siteConfig';
+import { SITE_URL, ogImageUrl, publicUrl } from '@/config/siteConfig';
 
 const FAQS = [
   { question: 'How do I avoid a June 1st summer eviction in Budva?', answer: 'Get a written 12-month term with a fixed end date, and have the landlord sign and notarize it before you pay a deposit. If the contract stops in May or mentions summer handover, walk away.' },
@@ -18,6 +18,7 @@ export const Route = createFileRoute('/locations/budva-riviera-relocation')({
       { property: 'og:description', content: 'Twelve-month leases, seasonal traffic, and realistic rents on the Budva Riviera.' },
       { property: 'og:type', content: 'article' },
       { property: 'og:url', content: `${SITE_URL}/locations/budva-riviera-relocation` },
+      { property: 'og:image', content: ogImageUrl('/hero-budva.jpg') },
     ],
     links: [{ rel: 'canonical', href: `${SITE_URL}/locations/budva-riviera-relocation` }],
     scripts: [{ type: 'application/ld+json', children: faqJsonLd(FAQS) }],
@@ -33,6 +34,7 @@ function BudvaGuide() {
       title="Moving to the Budva Riviera"
       summary="Budva, Becici, and Przno offer a lively Adriatic base with good airport access and a genuine year-round community. Tivat Airport is 30 to 45 minutes away and Podgorica Airport is 60 to 80 minutes. Indicative rents are €350 to €600 for a one-bedroom and €550 to €900 for a two-bedroom. The main risk is a seasonal lease that ends on June 1st, followed by heavy summer traffic and scarce parking."
       faqs={FAQS}
+      heroImage={{ src: publicUrl('/hero-budva.jpg'), alt: 'Adriatic coastline and old town streets on the Budva Riviera', caption: 'Budva Riviera on the Montenegrin coast' }}
       bookingHub="Budva Riviera"
       sectionHref="/locations"
       sectionLabel="Locations"

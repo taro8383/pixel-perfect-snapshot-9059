@@ -11,6 +11,10 @@ export const publicUrl = (path: string) =>
 // Build an absolute path back to the landing page, optionally with a query string.
 export const homeUrl = (query = '') => `${BASE_PATH}/${query}`;
 
+// Absolute OpenGraph image URL. SITE_URL already includes the GitHub Pages subpath.
+export const ogImageUrl = (path: string) =>
+  `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+
 // TODO: replace with your real name
 export const FOUNDER_NAME = '[Insert your real name]';
 

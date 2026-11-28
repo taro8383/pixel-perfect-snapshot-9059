@@ -32,7 +32,9 @@ export function Wordmark() {
 
 function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
   const reduced = useReducedMotion();
-  return <motion.div className={className} initial={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-30px' }} transition={{ duration: reduced ? 0 : .6, ease: [.22, 1, .36, 1] }}>{children}</motion.div>;
+  // Keep initial values identical on the server and the first client render.
+  // Reduced motion is handled by the transition, which is not serialized to HTML.
+  return <motion.div className={className} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.05, margin: '120px 0px' }} transition={{ duration: reduced ? 0 : .45, ease: [.22, 1, .36, 1] }}>{children}</motion.div>;
 }
 
 const CITY_DATA = [
@@ -239,7 +241,7 @@ function Index() {
         <Reveal>
           <div className="section-head"><div><span className="eyebrow">Different places. The same peace of mind.</span><h2 className="section-title">One concierge. Every major hub.</h2></div><p className="section-note">The coast, the capital, or somewhere quieter.<br/>We meet you where your life is going.</p></div>
           <div className="city-tabs" role="tablist" aria-label="Montenegro city">{HUBS.map((hub, i) => <Button key={hub} variant={i === city ? 'selected' : 'choice'} className="city-tab" role="tab" aria-selected={i === city} onClick={() => setCity(i)}>{hub}</Button>)}</div>
-          <AnimatePresence mode="wait"><motion.div className="city-panel" key={city} role="tabpanel" initial={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .3 }}>
+          <AnimatePresence mode="wait"><motion.div className="city-panel" key={city} role="tabpanel" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .3 }}>
             <div className="city-stat"><span className="stat-label"><Plane size={14} strokeWidth={1.5}/>Airport to your doorstep</span><div className="stat-value">{context?.transfer}</div><p className="stat-note">{context?.airport}</p></div>
             <div className="city-stat"><span className="stat-label"><Home size={14} strokeWidth={1.5}/>Long-term rental benchmark</span><div className="stat-value">{context?.rent}</div><p className="stat-note">{context?.rentNote}<br/>Indicative ranges, not live quotes.</p></div>
             <div className="city-stat"><span className="stat-label"><Wifi size={14} strokeWidth={1.5}/>Your work-from-anywhere setup</span><div className="stat-value">{context?.fiber}</div><p className="stat-note">{context?.fiberNote}</p></div>
@@ -275,7 +277,7 @@ function Index() {
       </Reveal>
         <div className="voice-tabs" role="tablist" aria-label="Expat report categories">{VOICE_TABS.map((tab, i) => <Button key={tab.label} type="button" role="tab" aria-selected={voiceTab === i} variant={voiceTab === i ? 'selected' : 'choice'} className="voice-tab" onClick={() => setVoiceTab(i)}>{tab.label} ({tab.count})</Button>)}</div>
         <p className="voice-helper">Showing real expat reports · Click tabs to explore</p>
-        <AnimatePresence mode="wait"><motion.div key={voiceTab} className="voices-grid" role="tabpanel" initial={{ opacity: reduced ? 1 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .3 }}>{VOICE_TABS[voiceTab]?.indices.map(index => { const voice = VOICES[index]!; return <figure className="voice" key={voice.quote}><blockquote>{voice.quote}</blockquote><figcaption><a href={voice.url} target="_blank" rel="noopener noreferrer">Source ↗</a><span>{voice.source}</span></figcaption></figure>; })}</motion.div></AnimatePresence>
+        <AnimatePresence mode="wait"><motion.div key={voiceTab} className="voices-grid" role="tabpanel" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .3 }}>{VOICE_TABS[voiceTab]?.indices.map(index => { const voice = VOICES[index]!; return <figure className="voice" key={voice.quote}><blockquote>{voice.quote}</blockquote><figcaption><a href={voice.url} target="_blank" rel="noopener noreferrer">Source ↗</a><span>{voice.source}</span></figcaption></figure>; })}</motion.div></AnimatePresence>
       </section>
 
       <section className="uplift" id="life"><div className="page-width"><Reveal>
@@ -329,7 +331,7 @@ function Index() {
         <p className="brief-subtitle">The exact rules, timelines, and banking realities we coordinate around, so nothing catches you off guard.</p>
       </Reveal>
         <div className="brief-tabs" role="tablist" aria-label="Relocation brief topics">{BRIEF_TABS.map((tab, i) => <Button key={tab.label} type="button" role="tab" aria-selected={briefTab === i} variant={briefTab === i ? 'selected' : 'choice'} className="brief-tab" onClick={() => setBriefTab(i)}>{tab.label}</Button>)}</div>
-        <AnimatePresence mode="wait"><motion.div key={briefTab} className="brief-panel" role="tabpanel" initial={{ opacity: reduced ? 1 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .3 }}>
+        <AnimatePresence mode="wait"><motion.div key={briefTab} className="brief-panel" role="tabpanel" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .3 }}>
           <p className="brief-lead">{BRIEF_TABS[briefTab]?.lead}</p>
           <ul className="brief-list">{BRIEF_TABS[briefTab]?.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>
           {BRIEF_TABS[briefTab]?.note && <p className="brief-note">{BRIEF_TABS[briefTab]?.note}</p>}

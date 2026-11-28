@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowRight } from 'lucide-react';
 import { faqJsonLd, GuideLayout } from '@/components/GuideLayout';
-import { SITE_URL } from '@/config/siteConfig';
+import { SITE_URL, ogImageUrl, publicUrl } from '@/config/siteConfig';
 
 const FAQS = [
   { question: 'How do I get to Kolašin from the airports?', answer: 'Podgorica Airport, or TGD, is roughly 65 minutes away by the highway. Tivat Airport, or TIV, takes about 120 to 150 minutes, so most people flying into the north use Podgorica.' },
@@ -18,6 +18,7 @@ export const Route = createFileRoute('/locations/kolasin-relocation')({
       { property: 'og:description', content: 'Mountain rents, winter heating checks, road access, and fiber for a northern base.' },
       { property: 'og:type', content: 'article' },
       { property: 'og:url', content: `${SITE_URL}/locations/kolasin-relocation` },
+      { property: 'og:image', content: ogImageUrl('/A3%20-%20Black%20Lake,%20Durmitor%20National%20Park.jpg') },
     ],
     links: [{ rel: 'canonical', href: `${SITE_URL}/locations/kolasin-relocation` }],
     scripts: [{ type: 'application/ld+json', children: faqJsonLd(FAQS) }],
@@ -33,6 +34,7 @@ function KolasinGuide() {
       title="Moving to Kolašin"
       summary="Kolašin suits remote workers and nature lovers who want mountain trails, clean air, and low rents. Podgorica Airport is roughly 65 minutes away via the highway, while Tivat Airport takes 120 to 150 minutes. Indicative rents are €250 to €400 for a one-bedroom and €400 to €650 for a two-bedroom. The critical checks are insulation, heating capacity, snow-ready road access, and year-round fiber."
       faqs={FAQS}
+      heroImage={{ src: publicUrl('/A3%20-%20Black%20Lake,%20Durmitor%20National%20Park.jpg'), alt: 'Black Lake in Durmitor National Park in northern Montenegro', caption: 'Durmitor National Park in northern Montenegro' }}
       bookingHub="Kolašin & Danilovgrad"
       sectionHref="/locations"
       sectionLabel="Locations"
